@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바른한도 | 주택·상가·토지 담보대출, 퇴거자금·브릿지 상담</title>
+<meta name="description" content="주택담보대출, 퇴거자금, 브릿지자금, 대환, 상가·토지 담보, 매매잔금까지. 가능한 것과 어려운 것을 바르게 안내하는 부동산 담보대출 상담. 중개수수료 없음.">
+<meta property="og:title" content="바른한도 | 부동산 담보대출 상담">
+<meta property="og:description" content="집과 건물로 필요한 자금, 바르게 확인해 드려요. 중개수수료 없음.">
+<meta property="og:type" content="website">
+<!-- 네이버 서치어드바이저 사이트 소유확인 코드를 아래에 넣으세요 -->
+<!-- <meta name="naver-site-verification" content=""> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#faf6ef;--beige:#efe7da;--ink:#2b2520;--sub:#5c5248;--muted:#6b6158;--line:#d9cfc3;--green:#2f5d4a;--green-d:#234637;--soft:#e4ede6;--warm:#f6e3c8}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:var(--bg);font-size:18px;line-height:1.6;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--green)}a:hover{color:var(--green-d)}
+input,textarea,button{font-family:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.legal-top{background:var(--beige);color:#3f3830;font-size:16px}
+.legal-top .wrap{padding-top:8px;padding-bottom:8px}
+header .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo-mark{width:38px;height:38px;border-radius:12px;background:var(--green);display:flex;align-items:center;justify-content:center}
+.logo b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.logo small{display:block;font-size:14px;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:22px;align-items:center;font-size:16px}
+nav a{color:var(--sub);text-decoration:none}
+.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:700;border:0;border-radius:999px;cursor:pointer;text-align:center}
+.btn:hover{background:var(--green-d);color:#fff}
+.btn-sm{padding:12px 22px;font-size:16px}
+.btn-lg{padding:18px 30px;font-size:18px}
+.btn-ghost{background:#fff;color:var(--green);border:1px solid #c9d8cd}
+.btn-ghost:hover{background:var(--soft);color:var(--green)}
+section{padding:72px 0}
+.white{background:#fff}
+h1{margin:0;font-size:clamp(32px,6vw,46px);line-height:1.35;font-weight:800;letter-spacing:-.03em}
+h2{margin:0;font-size:clamp(26px,4.5vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.4}
+h3{margin:0;font-weight:800}
+p{margin:0}
+.sub{color:var(--sub)}
+.muted{color:var(--muted)}
+.eyebrow{font-size:15px;font-weight:700;color:var(--green)}
+.pill{display:inline-block;background:var(--soft);color:var(--green);font-size:15px;font-weight:700;padding:8px 16px;border-radius:999px}
+.row{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.col{flex:1 1 420px;min-width:0}
+.stack{display:flex;flex-direction:column;gap:20px}
+.card{background:#fff;border-radius:28px;padding:30px;box-shadow:0 10px 30px rgba(43,37,32,.06)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.checks{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:16px;color:#3f3830}
+.checks span{display:flex;gap:6px;align-items:center}
+.chip{background:var(--bg);color:var(--ink);text-decoration:none;font-size:16px;font-weight:700;padding:12px 16px;border-radius:14px;border:0;cursor:pointer}
+.chip:hover{background:var(--soft)}
+.prod{text-align:left;border-radius:22px;padding:24px 26px;cursor:pointer;display:flex;flex-direction:column;gap:8px;color:var(--ink);background:#fff;border:2px solid transparent;font-size:16px}
+.prod b{font-size:19px}
+.prod span{color:var(--sub);line-height:1.6}
+.prod[aria-pressed="true"]{background:var(--soft);border-color:var(--green)}
+label.f{display:flex;flex-direction:column;gap:8px;font-size:16px;font-weight:700}
+.in{font-size:18px;color:var(--ink);padding:15px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;width:100%}
+.in:focus{outline:3px solid #b8d1c1;border-color:var(--green)}
+.calc .in{font-size:20px;background:var(--bg)}
+.result{background:var(--soft);border-radius:18px;padding:18px 20px}
+.result .v{font-size:32px;font-weight:800;color:#1f3f32}
+.box{background:#fff;border-radius:22px;padding:26px}
+.num{width:42px;height:42px;border-radius:999px;background:var(--soft);color:var(--green);font-weight:800;display:flex;align-items:center;justify-content:center}
+.term-calc div{display:flex;justify-content:space-between;gap:12px}
+.time{font-size:16px;padding:11px 16px;border-radius:999px;cursor:pointer;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.time[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green);font-weight:700}
+.consent{background:var(--bg);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.consent label{display:flex;gap:10px;align-items:center;font-size:16px}
+.consent input[type=checkbox]{width:22px;height:22px;accent-color:var(--green);flex:0 0 auto}
+.toggle{font-size:14px;color:var(--sub);background:transparent;border:0;text-decoration:underline;cursor:pointer;padding:4px}
+.detail{font-size:14px;line-height:1.7;color:#4a423a;background:#fff;border-radius:12px;padding:12px 14px;display:none;flex-direction:column;gap:4px}
+.detail.open{display:flex}
+.err{color:#a2361c;font-size:15px;font-weight:700;min-height:0}
+.faq details{border-bottom:1px solid #e3d9cb;padding:20px 0}
+.faq summary{font-size:19px;font-weight:700;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';float:right;color:var(--green);font-weight:800}
+.faq details[open] summary::after{content:'−'}
+.faq p{margin-top:10px;color:var(--sub);font-size:17px;line-height:1.75}
+footer{background:var(--ink);color:#d9cfc3;font-size:16px;line-height:1.8}
+footer .wrap{display:flex;flex-wrap:wrap;gap:32px;padding-top:40px;padding-bottom:40px}
+footer .warn{font-size:18px;font-weight:700;color:var(--warm)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.mbar{display:none}
+.done{display:none;text-align:center}
+@media (max-width:720px){
+  section{padding:56px 0}
+  nav a:not(.btn){display:none}
+  .card{padding:22px}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(250,246,239,.96);border-top:1px solid var(--line);z-index:10}
+  .mbar a{flex:1;padding:16px;font-size:18px}
+  body{padding-bottom:84px}
+}
+</style>
+</head>
+<body>
+
+<div class="legal-top"><div class="wrap">TR대부중개 · 대부중개업 등록번호 2025-서울노원-0015 · 협회등록번호 CLFA-협회등록-07317</div></div>
+
+<header><div class="wrap">
+  <a class="logo" href="#top" id="top">
+    <span class="logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 15l2 2 4-4"/></svg></span>
+    <span><b>바른한도</b><small>부동산 담보대출 상담</small></span>
+  </a>
+  <nav>
+    <a href="#products">상품 안내</a>
+    <a href="#words">쉬운 용어 풀이</a>
+    <a href="#faq">자주 묻는 질문</a>
+    <a class="btn btn-sm" href="#apply">상담 신청</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- 첫 화면 -->
+<section style="padding-top:40px">
+  <div class="wrap row">
+    <div class="col stack" style="gap:22px">
+      <span class="pill" style="align-self:flex-start">주택 · 상가 · 토지 담보 상담</span>
+      <h1>집과 건물로 필요한 자금,<br>바르게 확인해 드려요</h1>
+      <p class="sub" style="font-size:19px;line-height:1.8">주택담보부터 퇴거자금, 브릿지, 잔금까지.<br>가능한 것과 어려운 것, 솔직하게 말씀드릴게요.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn btn-lg" href="#products">필요한 자금 골라보기</a>
+        <a class="btn btn-lg btn-ghost" href="#apply">바로 상담 신청</a>
+      </div>
+      <div class="checks">
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f5d4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>중개수수료 없음</span>
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f5d4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>신청만으로 신용점수 영향 없음</span>
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f5d4a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>등록 대부중개업체</span>
+      </div>
+    </div>
+    <div class="col card stack" style="gap:16px;flex-basis:400px">
+      <h2 style="font-size:22px">이런 자금, 상담할 수 있어요</h2>
+      <div id="chips" style="display:flex;flex-wrap:wrap;gap:10px"></div>
+      <p class="muted" style="font-size:15px;line-height:1.6">아파트부터 상가·토지까지 상담받아 보세요. 다만 기존 대출이나 권리관계에 따라 진행이 어려운 경우도 있어요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 1단계: 상품 선택 -->
+<section id="products" style="padding-top:24px">
+  <div class="wrap stack" style="gap:24px">
+    <div class="stack" style="gap:8px">
+      <span class="eyebrow">1단계 · 필요한 자금 고르기</span>
+      <h2>어떤 자금이 필요하세요?</h2>
+      <p class="sub" style="font-size:17px">가장 가까운 걸 하나만 골라주세요. 글로 쓰실 필요 없어요.</p>
+    </div>
+    <div class="grid" id="prodGrid"></div>
+    <a class="btn btn-lg" href="#apply" style="align-self:flex-start">다음</a>
+  </div>
+</section>
+
+<!-- 퇴거자금 계산기 -->
+<section style="padding-top:0">
+  <div class="wrap row">
+    <div class="col stack" style="gap:14px">
+      <span class="pill" style="align-self:flex-start;background:var(--warm);color:#7a5220">퇴거자금 · 브릿지</span>
+      <h2>세입자 보증금을 돌려줘야 한다면,<br>부족한 금액부터 계산해 보세요</h2>
+      <p class="sub" style="font-size:17px;line-height:1.8">돌려줄 보증금에서 새 세입자 보증금과 준비된 돈을 빼면, 실제로 더 필요한 금액이 나와요. 그 금액을 기준으로 상담하면 훨씬 빨라요.</p>
+    </div>
+    <div class="col card stack calc" style="gap:16px;flex-basis:400px" id="calc">
+      <div><h3 style="font-size:22px">부족 금액 계산기</h3><span class="muted" style="font-size:15px">숫자만 바꿔보세요. 단위는 만 원이에요.</span></div>
+      <label class="f">돌려줄 보증금<input class="in" type="number" inputmode="numeric" min="0" id="cDep" value="30000"></label>
+      <label class="f"><span>새 세입자 보증금 <span style="font-weight:400;font-size:15px" class="muted">아직 없으면 0</span></span><input class="in" type="number" inputmode="numeric" min="0" id="cNew" value="0"></label>
+      <label class="f">지금 준비된 돈<input class="in" type="number" inputmode="numeric" min="0" id="cCash" value="5000"></label>
+      <div class="result">
+        <span style="font-size:15px;color:var(--green);font-weight:700">더 필요한 금액</span>
+        <div class="v" id="cOut" aria-live="polite">2억 5,000만 원</div>
+        <span style="font-size:15px;color:#4a5e52">단순 계산이에요. 실제 가능 금액은 심사에 따라 달라요.</span>
+      </div>
+      <a class="btn btn-lg" href="#apply" id="calcCta">이 금액으로 상담 신청</a>
+    </div>
+  </div>
+</section>
+
+<!-- 약속 -->
+<section class="white">
+  <div class="wrap stack" style="gap:28px">
+    <h2>바른한도가 지키는 세 가지</h2>
+    <div class="grid">
+      <div class="box" style="background:var(--bg)"><h3 style="font-size:20px">부풀리지 않아요</h3><p class="sub" style="margin-top:10px;font-size:17px;line-height:1.75">"최대 몇 %" 같은 말 대신, 확인된 금액만 말씀드려요.</p></div>
+      <div class="box" style="background:var(--bg)"><h3 style="font-size:20px">수수료를 받지 않아요</h3><p class="sub" style="margin-top:10px;font-size:17px;line-height:1.75">고객에게 중개수수료를 받지 않아요. 수수료를 요구하는 것 자체가 불법이에요.</p></div>
+      <div class="box" style="background:var(--bg)"><h3 style="font-size:20px">어려운 건 어렵다고 해요</h3><p class="sub" style="margin-top:10px;font-size:17px;line-height:1.75">무리한 진행은 권하지 않아요. 안 되는 경우도 솔직하게 알려드려요.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 은행 한도 -->
+<section>
+  <div class="wrap stack" style="gap:24px">
+    <div class="stack" style="gap:8px">
+      <h2>은행 한도, 왜 모자랄까요?</h2>
+      <p class="muted" style="font-size:16px">2026년 12월 기준 일반적인 은행 기준이에요. 규제는 바뀔 수 있어요.</p>
+    </div>
+    <div class="grid">
+      <div class="box" style="border:1px solid var(--beige)"><b style="font-size:26px;color:var(--green)">두 가지 중 낮은 쪽</b><p class="sub" style="margin-top:10px;font-size:17px;line-height:1.75">은행 한도는 집값 기준(LTV)과 소득 기준(DSR) 중 <b style="color:var(--ink)">더 낮은 금액</b>으로 정해져요. 집값이 높아도 소득이 부족하면 한도가 줄어요.</p></div>
+      <div class="box" style="border:1px solid var(--beige)"><b style="font-size:26px;color:var(--green)">퇴거자금은 수도권 최대 1억</b><p class="sub" style="margin-top:10px;font-size:17px;line-height:1.75">집을 산 날이나 전세 계약일 중 하나라도 <b style="color:var(--ink)">2025년 6월 27일 이후</b>라면, 수도권 퇴거자금 대출은 최대 1억 원까지만 나올 수 있어요.</p></div>
+    </div>
+    <p style="font-size:17px">은행에서 이런 이유로 막히셨다면, <a href="#apply" style="font-weight:700">부족한 금액으로 상담을 신청</a>해 보세요.</p>
+  </div>
+</section>
+
+<!-- 용어 -->
+<section id="words" class="white">
+  <div class="wrap stack" style="gap:24px">
+    <div class="stack" style="gap:8px">
+      <h2>어려운 대출 용어, 쉽게 풀어드려요</h2>
+      <p class="sub" style="font-size:17px">상담 전에 이것만 알아두셔도 이야기가 훨씬 쉬워져요.</p>
+    </div>
+    <div class="row" style="gap:28px;background:var(--bg);border-radius:26px;padding:30px">
+      <div class="col stack" style="gap:12px;flex-basis:380px">
+        <span style="align-self:flex-start;background:var(--green);color:#fff;font-size:15px;font-weight:800;padding:6px 14px;border-radius:999px">LTV · 담보인정비율</span>
+        <h3 style="font-size:24px;line-height:1.4">집값의 몇 %까지 빌릴 수 있는지</h3>
+        <p class="sub" style="font-size:17px;line-height:1.8">집 시세에 LTV 비율을 곱하고, 이미 있는 대출과 세입자 보증금을 빼면 남은 담보 여력이 나와요. 비율은 지역과 금융사에 따라 달라요.</p>
+      </div>
+      <div class="col term-calc stack" style="gap:10px;background:#fff;border-radius:20px;padding:24px;font-size:17px;flex-basis:360px">
+        <span class="muted" style="font-size:15px;font-weight:700">이렇게 계산해요</span>
+        <div><span>우리 집 시세</span><b>집값</b></div>
+        <div><span>× 인정 비율 (LTV)</span><b>지역·금융사별 상이</b></div>
+        <div style="color:#9a4a2f"><span>− 기존 대출·세입자 보증금</span><b>이미 잡힌 금액</b></div>
+        <div style="height:1px;background:var(--line)"></div>
+        <div style="font-size:19px;color:var(--green)"><span style="font-weight:700">= 남은 담보 여력</span><b>상담 때 확인</b></div>
+        <span class="muted" style="font-size:15px;line-height:1.6">인정 비율은 지역, 집 종류, 금융사에 따라 달라요. 시세와 담보 현황을 확인한 뒤 정확한 금액을 안내드려요.</span>
+      </div>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+      <div class="box" style="background:var(--bg)"><b style="font-size:16px;color:var(--green)">DSR · 총부채원리금상환비율</b><p class="sub" style="margin-top:8px;font-size:17px;line-height:1.75">1년 소득 중에서 모든 대출의 원금과 이자로 나가는 비율이에요. 소득이 적으면 집값이 높아도 한도가 줄어요.</p></div>
+      <div class="box" style="background:var(--bg)"><b style="font-size:16px;color:var(--green)">선순위 · 후순위</b><p class="sub" style="margin-top:8px;font-size:17px;line-height:1.75">집에 먼저 잡힌 대출이 선순위, 그다음 순서가 후순위예요. 후순위는 금리가 더 높은 편이에요.</p></div>
+      <div class="box" style="background:var(--bg)"><b style="font-size:16px;color:var(--green)">퇴거자금</b><p class="sub" style="margin-top:8px;font-size:17px;line-height:1.75">나가는 세입자에게 보증금을 돌려주기 위해 집을 담보로 받는 자금이에요.</p></div>
+      <div class="box" style="background:var(--bg)"><b style="font-size:16px;color:var(--green)">브릿지자금</b><p class="sub" style="margin-top:8px;font-size:17px;line-height:1.75">새 세입자 보증금이 들어올 때까지 잠깐 쓰고, 들어오면 갚는 다리 역할의 자금이에요.</p></div>
+    </div>
+    <p class="muted" style="font-size:16px" id="blogLine">더 자세한 설명은 바른한도 블로그에서 볼 수 있어요. <a href="#" id="blogLink" style="font-weight:700">블로그 바로가기</a></p>
+  </div>
+</section>
+
+<!-- 진행 과정 -->
+<section>
+  <div class="wrap stack" style="gap:24px">
+    <h2>상담은 이렇게 진행돼요</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+      <div class="box stack" style="gap:10px"><span class="num">1</span><h3 style="font-size:20px">필요한 자금 고르기</h3><p class="sub" style="font-size:17px">버튼만 눌러주세요.</p></div>
+      <div class="box stack" style="gap:10px"><span class="num">2</span><h3 style="font-size:20px">연락처·주소 남기기</h3><p class="sub" style="font-size:17px">정확한 금액 안내를 위해 동·호수까지 남겨주세요.</p><p style="font-size:15px;color:var(--green);font-weight:700">기존 대출을 일일이 말씀하지 않으셔도 돼요.</p></div>
+      <div class="box stack" style="gap:10px"><span class="num">3</span><h3 style="font-size:20px">확인 후 상담사 전화</h3><p class="sub" style="font-size:17px">시세와 담보 현황을 미리 확인하고, 가능한 방법을 차분히 설명드려요.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 신청 폼 -->
+<section id="apply" style="background:var(--beige)">
+  <div class="wrap" style="display:flex;justify-content:center">
+    <form id="form" class="card stack" style="width:100%;max-width:580px;gap:20px;box-shadow:none" novalidate>
+      <div class="stack" style="gap:6px">
+        <span class="eyebrow">2단계 · 마지막이에요</span>
+        <h2 style="font-size:28px">상담받을 연락처를 남겨주세요</h2>
+        <span class="muted" style="font-size:15px">고른 자금: <b style="color:var(--ink)" id="pickedLabel">주택담보대출</b> <a href="#products" style="font-size:14px">바꾸기</a></span>
+      </div>
+      <label class="f">이름<input class="in" name="name" type="text" autocomplete="name" maxlength="20" placeholder="홍길동" required></label>
+      <label class="f">휴대폰 번호<input class="in" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" required></label>
+      <label class="f">주소 (동·호수까지)<input class="in" name="address" type="text" autocomplete="street-address" maxlength="120" placeholder="예) 노원구 ○○아파트 101동 1203호" required>
+        <span class="muted" style="font-size:15px;font-weight:400;line-height:1.6">정확한 금액 안내를 위해 시세와 담보 현황을 미리 확인해요.</span></label>
+      <div class="stack" style="gap:8px">
+        <span style="font-size:16px;font-weight:700">연락 편한 시간 <span class="muted" style="font-weight:400">(선택)</span></span>
+        <div style="display:flex;flex-wrap:wrap;gap:8px" id="times"></div>
+      </div>
+      <label class="f"><span>궁금한 점 <span class="muted" style="font-weight:400">(선택)</span></span>
+        <textarea class="in" name="memo" rows="3" maxlength="200" placeholder="예) 퇴거일이 12월 말인데 시간이 될까요?" style="resize:vertical;line-height:1.6"></textarea>
+        <span class="muted" style="display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:400"><span>주민번호·계좌번호 등은 적지 마세요.</span><span id="memoCount">0 / 200</span></span></label>
+      <div class="hp" aria-hidden="true"><label>홈페이지<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="consent">
+        <label style="font-size:17px;font-weight:700;padding-bottom:10px;border-bottom:1px solid #e3d9cb"><input type="checkbox" id="agreeAll">약관 전체 동의 (필수 1 + 선택 2)</label>
+        <div style="display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center"><label><input type="checkbox" class="ag" name="agreeCollect" required>[필수] 개인정보 수집·이용 동의</label><button type="button" class="toggle" data-t="dA">보기</button></div>
+        <div class="detail" id="dA">
+          <span><b>수집 항목</b> 이름, 휴대폰 번호, 주소(동·호수), 선택한 자금 종류 / 선택: 연락 희망 시간, 문의 내용</span>
+          <span><b>이용 목적</b> 대출 한도 상담 및 결과 안내, 부동산 시세 및 권리관계(등기사항) 확인, 상담 기록 및 민원 처리</span>
+          <span><b>보유 기간</b> 신청일로부터 2년</span>
+          <span>동의를 거부할 수 있으며, 거부 시 상담 신청이 어려워요.</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center"><label><input type="checkbox" class="ag" name="agreeThird">[선택] 개인정보 제3자 제공 동의</label><button type="button" class="toggle" data-t="dB">보기</button></div>
+        <div class="detail" id="dB">
+          <span><b>제공받는 자</b> 개인정보 처리방침 제4조에 게시된 금융회사·대부업자</span>
+          <span><b>제공 목적</b> 대출 상담 및 심사 신청</span>
+          <span><b>제공 항목</b> 이름, 휴대폰 번호, 선택한 자금 종류, 주소(동·호수)</span>
+          <span><b>보유 기간</b> 제공받은 자의 기준에 따름</span>
+          <span>동의하지 않아도 상담 신청은 할 수 있어요.</span>
+        </div>
+        <label><input type="checkbox" class="ag" name="agreeSms">[선택] 대출·부동산 정보 문자 수신 동의</label>
+        <p class="muted" style="font-size:14px">선택 항목은 동의하지 않아도 신청할 수 있어요. <a href="privacy.html">개인정보 처리방침</a></p>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <button type="submit" class="btn btn-lg" id="submitBtn" style="font-size:19px;padding:19px">상담 신청하기</button>
+      <p class="muted" style="text-align:center;font-size:15px">신청 순서대로 전문 상담사가 연락드려요.</p>
+    </form>
+    <div class="card done stack" id="done" style="width:100%;max-width:580px;gap:14px;box-shadow:none">
+      <span class="num" style="margin:0 auto;width:56px;height:56px;font-size:26px">✓</span>
+      <h2 style="font-size:28px">상담 신청이 접수됐어요</h2>
+      <p class="sub" style="font-size:17px;line-height:1.8">남겨주신 주소로 시세와 담보 현황을 먼저 확인한 뒤<br>전문 상담사가 연락드릴게요.</p>
+      <p class="muted" style="font-size:15px">모르는 번호로 전화가 올 수 있어요. 바른한도(TR대부중개) 상담 전화예요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap faq" style="max-width:880px">
+    <h2 style="margin-bottom:16px">자주 묻는 질문</h2>
+    <details><summary>상담받는 데 비용이 드나요?</summary><p>아니요. 고객에게는 어떤 수수료도 받지 않아요. 수수료를 요구하는 곳이 있다면 불법이에요.</p></details>
+    <details><summary>신청하면 신용점수가 떨어지나요?</summary><p>상담 신청만으로는 영향이 없어요. 실제 대출을 진행하면 신용점수가 내려갈 수 있어서, 진행 전에 꼭 미리 알려드려요.</p></details>
+    <details><summary>왜 동·호수까지 적어야 하나요?</summary><p>정확한 시세와 담보 현황을 미리 확인해야 전화로 바로 금액을 말씀드릴 수 있어요. 기존 대출을 하나하나 설명하지 않으셔도 돼요.</p></details>
+    <details><summary>새 세입자가 아직 없어도 되나요?</summary><p>네. 새 세입자 보증금이 들어오기 전까지 쓰는 자금도 상담할 수 있어요.</p></details>
+    <details><summary>아파트가 아니어도 되나요?</summary><p>빌라, 단독주택, 오피스텔, 상가, 건물, 토지도 상담받을 수 있어요. 다만 기존 대출 금액이나 압류 같은 권리관계에 따라 진행이 어려울 수 있어요. 담보 현황을 확인한 뒤 가능 여부를 솔직하게 말씀드려요.</p></details>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div style="flex:1 1 380px;min-width:0">
+    <p style="font-size:18px;font-weight:700;color:#fff;margin-bottom:6px">바른한도 · 운영 TR대부중개 · 대표자 심길한</p>
+    <p>주소 서울특별시 노원구 동일로174길 8, 제이윤타워 6층 (공릉동)</p>
+    <p>전화번호(영업소) 02-948-4418 · 광고용 전화번호 010-8970-5874</p>
+    <p>중개업등록번호 2025-서울노원-0015 (대부중개업)</p>
+    <p>협회등록번호 CLFA-협회등록-07317</p>
+  </div>
+  <div style="flex:1 1 380px;min-width:0">
+    <p>이자율 연 4% ~ 연 20% 이내 (연체이자율 연 7% ~ 20% 이내, 취급수수료 및 기타 부대비용 없음)</p>
+    <p>대부이자율(연 이자율) 및 연체이자율은 연 20%를 초과할 수 없습니다.</p>
+    <p>중개수수료를 요구하거나 받는 것은 불법입니다.</p>
+    <p class="warn" style="margin-top:6px">과도한 빚, 고통의 시작입니다.</p>
+    <p class="warn">대출 시 귀하의 신용등급이 하락할 수 있습니다.</p>
+    <p style="margin-top:8px"><a href="privacy.html" style="color:#fff;font-weight:700">개인정보 처리방침</a></p>
+    <p style="font-size:14px">Copyright © TR대부중개 All rights reserved.</p>
+  </div>
+</div></footer>
+
+<div class="mbar"><a class="btn" href="#apply">무료 상담 신청</a></div>
+
+<script>
+/* ===== 설정: 배포 후 여기만 바꾸세요 ===== */
+var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzdoT673NfseyI3ctVkN8mccbPj-JCCph23mLDtdlFI6jp-yh-Va5C9bWPdKUAXZ0t3/exec'; // Apps Script 웹앱 URL (예: https://script.google.com/macros/s/.../exec)
+var BLOG_URL = ''; // 네이버 블로그 주소
+/* ======================================= */
+
+var PRODUCTS = [
+  ['주택담보대출', '아파트·빌라·주택 담보로 생활자금, 추가 자금이 필요해요'],
+  ['퇴거자금 · 브릿지', '세입자 보증금을 돌려줘야 하거나, 새 보증금이 들어올 때까지 필요해요'],
+  ['대환대출', '기존 담보대출의 조건을 비교해 보고 싶어요'],
+  ['상가·건물·토지 담보', '주택이 아닌 부동산을 담보로 자금이 필요해요'],
+  ['매매잔금 · 경락잔금', '집을 사거나 낙찰받았는데 잔금이 모자라요'],
+  ['사업자 부동산담보', '사업자금이 필요해요 (사업 용도로만 사용 가능)'],
+  ['잘 모르겠어요', '상담받으면서 같이 정리하고 싶어요']
+];
+var TIMES = ['언제든', '오전 9~12시', '오후 12~18시', '저녁 18~21시'];
+var state = { product: 0, time: 0, usedCalc: false };
+
+function $(id){ return document.getElementById(id); }
+function el(tag, attrs, html){ var e=document.createElement(tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (html!=null) e.innerHTML=html; return e; }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+function pick(i){
+  state.product = i;
+  document.querySelectorAll('.prod').forEach(function(b, j){ b.setAttribute('aria-pressed', j===i ? 'true' : 'false'); });
+  $('pickedLabel').textContent = PRODUCTS[i][0];
+}
+PRODUCTS.forEach(function(p, i){
+  var b = el('button', {type:'button', 'class':'prod', 'aria-pressed': i===0?'true':'false'}, '<b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span>');
+  b.addEventListener('click', function(){ pick(i); });
+  $('prodGrid').appendChild(b);
+  if (i < 6) {
+    var c = el('a', {'class':'chip', href:'#products'}, esc(p[0]));
+    c.addEventListener('click', function(){ pick(i); });
+    $('chips').appendChild(c);
+  }
+});
+TIMES.forEach(function(t, i){
+  var b = el('button', {type:'button', 'class':'time', 'aria-pressed': i===0?'true':'false'}, esc(t));
+  b.addEventListener('click', function(){
+    state.time = i;
+    document.querySelectorAll('.time').forEach(function(x, j){ x.setAttribute('aria-pressed', j===i ? 'true' : 'false'); });
+  });
+  $('times').appendChild(b);
+});
+
+/* 계산기 */
+function fmt(man){
+  if (man <= 0) return '0원';
+  var eok = Math.floor(man/10000), rest = man%10000, out = [];
+  if (eok>0) out.push(eok+'억');
+  if (rest>0) out.push(rest.toLocaleString('ko-KR')+'만');
+  return out.join(' ')+' 원';
+}
+function n(id){ var v = parseInt($(id).value, 10); return isNaN(v)||v<0 ? 0 : v; }
+function calc(){ $('cOut').textContent = fmt(Math.max(0, n('cDep') - n('cNew') - n('cCash'))); }
+['cDep','cNew','cCash'].forEach(function(id){ $(id).addEventListener('input', function(){ state.usedCalc = true; calc(); }); });
+calc();
+$('calcCta').addEventListener('click', function(){ pick(1); });
+
+/* 블로그 링크 */
+if (BLOG_URL) { $('blogLink').href = BLOG_URL; $('blogLink').target = '_blank'; $('blogLink').rel = 'noopener'; }
+else { $('blogLine').style.display = 'none'; }
+
+/* 동의 */
+var ags = document.querySelectorAll('.ag');
+$('agreeAll').addEventListener('change', function(){ var v=this.checked; ags.forEach(function(a){ a.checked=v; }); });
+ags.forEach(function(a){ a.addEventListener('change', function(){ $('agreeAll').checked = Array.prototype.every.call(ags, function(x){ return x.checked; }); }); });
+document.querySelectorAll('.toggle').forEach(function(t){
+  t.addEventListener('click', function(){ var d=$(t.dataset.t); var open=d.classList.toggle('open'); t.textContent = open ? '접기' : '보기'; });
+});
+
+/* 메모 글자 수 */
+var memo = document.querySelector('[name=memo]');
+memo.addEventListener('input', function(){ $('memoCount').textContent = memo.value.length + ' / 200'; });
+
+/* 전화번호 자동 하이픈 */
+var phone = document.querySelector('[name=phone]');
+phone.addEventListener('input', function(){
+  var d = phone.value.replace(/\D/g, '').slice(0, 11);
+  phone.value = d.length < 4 ? d : d.length < 8 ? d.slice(0,3)+'-'+d.slice(3) : d.slice(0,3)+'-'+d.slice(3, d.length-4)+'-'+d.slice(-4);
+});
+
+/* 유입 경로 */
+var q = new URLSearchParams(location.search);
+var source = {
+  utm_source: q.get('utm_source') || '',
+  utm_medium: q.get('utm_medium') || '',
+  utm_campaign: q.get('utm_campaign') || '',
+  utm_content: q.get('utm_content') || '',
+  referrer: document.referrer || ''
+};
+try { var saved = JSON.parse(sessionStorage.getItem('bh_src') || 'null'); if (saved && !source.utm_source) source = saved; else sessionStorage.setItem('bh_src', JSON.stringify(source)); } catch(e) {}
+
+/* 제출 */
+$('form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var f = e.target, err = $('err');
+  err.textContent = '';
+  if (f.website.value) return; // 스팸 방지
+  var name = f.elements['name'].value.trim(), tel = f.phone.value.replace(/\D/g, ''), addr = f.address.value.trim();
+  if (name.length < 2) { err.textContent = '이름을 입력해 주세요.'; f.elements['name'].focus(); return; }
+  if (!/^01[016789]\d{7,8}$/.test(tel)) { err.textContent = '휴대폰 번호를 정확히 입력해 주세요.'; f.phone.focus(); return; }
+  if (addr.length < 6) { err.textContent = '동·호수까지 주소를 입력해 주세요.'; f.address.focus(); return; }
+  if (!f.agreeCollect.checked) { err.textContent = '[필수] 개인정보 수집·이용에 동의해 주세요.'; return; }
+  var data = {
+    name: name, phone: tel, address: addr,
+    product: PRODUCTS[state.product][0],
+    time: TIMES[state.time],
+    memo: f.memo.value.trim().slice(0, 200),
+    shortfall: state.usedCalc ? fmt(Math.max(0, n('cDep') - n('cNew') - n('cCash'))) : '',
+    agreeCollect: 'Y', agreeThird: f.agreeThird.checked ? 'Y' : 'N', agreeSms: f.agreeSms.checked ? 'Y' : 'N',
+    page: location.href.split('?')[0]
+  };
+  for (var k in source) data[k] = source[k];
+  var btn = $('submitBtn'); btn.disabled = true; btn.textContent = '접수 중…';
+  function finish(){ f.style.display = 'none'; $('done').style.display = 'flex'; $('apply').scrollIntoView({behavior:'smooth'}); }
+  if (!ENDPOINT) { console.warn('ENDPOINT가 비어 있어 저장되지 않았어요.', data); finish(); return; }
+  fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(data) })
+    .then(finish)
+    .catch(function(){ btn.disabled = false; btn.textContent = '상담 신청하기'; err.textContent = '접수 중 문제가 생겼어요. 잠시 후 다시 시도하거나 02-948-4418로 전화 주세요.'; });
+});
+</script>
+</body>
+</html>
