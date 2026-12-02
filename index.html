@@ -271,21 +271,13 @@ footer .warn{font-size:18px;font-weight:700;color:var(--warm)}
       <div class="hp" aria-hidden="true"><label>홈페이지<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
 
       <div class="consent">
-        <label style="font-size:17px;font-weight:700;padding-bottom:10px;border-bottom:1px solid #e3d9cb"><input type="checkbox" id="agreeAll">약관 전체 동의 (필수 1 + 선택 2)</label>
+        <label style="font-size:17px;font-weight:700;padding-bottom:10px;border-bottom:1px solid #e3d9cb"><input type="checkbox" id="agreeAll">약관 전체 동의 (필수 1 + 선택 1)</label>
         <div style="display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center"><label><input type="checkbox" class="ag" name="agreeCollect" required>[필수] 개인정보 수집·이용 동의</label><button type="button" class="toggle" data-t="dA">보기</button></div>
         <div class="detail" id="dA">
           <span><b>수집 항목</b> 이름, 휴대폰 번호, 주소(동·호수), 선택한 자금 종류 / 선택: 연락 희망 시간, 문의 내용</span>
           <span><b>이용 목적</b> 대출 한도 상담 및 결과 안내, 부동산 시세 및 권리관계(등기사항) 확인, 상담 기록 및 민원 처리</span>
           <span><b>보유 기간</b> 신청일로부터 2년</span>
           <span>동의를 거부할 수 있으며, 거부 시 상담 신청이 어려워요.</span>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center"><label><input type="checkbox" class="ag" name="agreeThird">[선택] 개인정보 제3자 제공 동의</label><button type="button" class="toggle" data-t="dB">보기</button></div>
-        <div class="detail" id="dB">
-          <span><b>제공받는 자</b> 개인정보 처리방침 제4조에 게시된 금융회사·대부업자</span>
-          <span><b>제공 목적</b> 대출 상담 및 심사 신청</span>
-          <span><b>제공 항목</b> 이름, 휴대폰 번호, 선택한 자금 종류, 주소(동·호수)</span>
-          <span><b>보유 기간</b> 제공받은 자의 기준에 따름</span>
-          <span>동의하지 않아도 상담 신청은 할 수 있어요.</span>
         </div>
         <label><input type="checkbox" class="ag" name="agreeSms">[선택] 대출·부동산 정보 문자 수신 동의</label>
         <p class="muted" style="font-size:14px">선택 항목은 동의하지 않아도 신청할 수 있어요. <a href="privacy.html">개인정보 처리방침</a></p>
@@ -448,7 +440,7 @@ $('form').addEventListener('submit', function(e){
     time: TIMES[state.time],
     memo: f.memo.value.trim().slice(0, 200),
     shortfall: state.usedCalc ? fmt(Math.max(0, n('cDep') - n('cNew') - n('cCash'))) : '',
-    agreeCollect: 'Y', agreeThird: f.agreeThird.checked ? 'Y' : 'N', agreeSms: f.agreeSms.checked ? 'Y' : 'N',
+    agreeCollect: 'Y', agreeThird: '해당없음', agreeSms: f.agreeSms.checked ? 'Y' : 'N',
     page: location.href.split('?')[0]
   };
   for (var k in source) data[k] = source[k];
