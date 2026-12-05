@@ -35,6 +35,8 @@ nav a{color:var(--sub);text-decoration:none}
 .btn-lg{padding:18px 30px;font-size:18px}
 .btn-ghost{background:#fff;color:var(--green);border:1px solid #c9d8cd}
 .btn-ghost:hover{background:var(--soft);color:var(--green)}
+.btn-kakao{background:#FEE500;color:#191919}
+.btn-kakao:hover{background:#f2d900;color:#191919}
 section{padding:72px 0}
 .white{background:#fff}
 h1{margin:0;font-size:clamp(32px,6vw,46px);line-height:1.35;font-weight:800;letter-spacing:-.03em}
@@ -93,6 +95,7 @@ footer .warn{font-size:18px;font-weight:700;color:var(--warm)}
   nav a:not(.btn){display:none}
   .card{padding:22px}
   .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(250,246,239,.96);border-top:1px solid var(--line);z-index:10}
+  .mbar{gap:8px}
   .mbar a{flex:1;padding:16px;font-size:18px}
   body{padding-bottom:84px}
 }
@@ -286,12 +289,17 @@ footer .warn{font-size:18px;font-weight:700;color:var(--warm)}
       <p class="err" id="err" role="alert"></p>
       <button type="submit" class="btn btn-lg" id="submitBtn" style="font-size:19px;padding:19px">상담 신청하기</button>
       <p class="muted" style="text-align:center;font-size:15px">신청 순서대로 전문 상담사가 연락드려요.</p>
+      <div class="stack" style="gap:10px;padding-top:16px;border-top:1px solid #e3d9cb;text-align:center">
+        <span class="muted" style="font-size:15px">입력이 번거로우면 카카오톡으로 물어보세요</span>
+        <a class="btn btn-lg btn-kakao" href="https://open.kakao.com/me/bareunhando" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path fill="#191919" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.7c-.1.3.3.6.6.4l4.4-2.9c.4 0 .9.1 1.3.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카카오톡 1:1 상담</a>
+      </div>
     </form>
     <div class="card done stack" id="done" style="width:100%;max-width:580px;gap:14px;box-shadow:none">
       <span class="num" style="margin:0 auto;width:56px;height:56px;font-size:26px">✓</span>
       <h2 style="font-size:28px">상담 신청이 접수됐어요</h2>
       <p class="sub" style="font-size:17px;line-height:1.8">남겨주신 주소로 시세와 담보 현황을 먼저 확인한 뒤<br>전문 상담사가 연락드릴게요.</p>
       <p class="muted" style="font-size:15px">모르는 번호로 전화가 올 수 있어요. 바른한도(TR대부중개) 상담 전화예요.</p>
+      <a class="btn btn-sm btn-ghost" href="https://open.kakao.com/o/gfTFd7Zi" target="_blank" rel="noopener" style="align-self:center">부동산·대출 소식방 참여하기</a>
     </div>
   </div>
 </section>
@@ -323,12 +331,13 @@ footer .warn{font-size:18px;font-weight:700;color:var(--warm)}
     <p>중개수수료를 요구하거나 받는 것은 불법입니다.</p>
     <p class="warn" style="margin-top:6px">과도한 빚, 고통의 시작입니다.</p>
     <p class="warn">대출 시 귀하의 신용등급이 하락할 수 있습니다.</p>
-    <p style="margin-top:8px"><a href="privacy.html" style="color:#fff;font-weight:700">개인정보 처리방침</a></p>
+    <p style="margin-top:8px"><a href="https://open.kakao.com/me/bareunhando" target="_blank" rel="noopener" style="color:#fff;font-weight:700">카카오톡 1:1 상담</a> · <a href="https://open.kakao.com/o/gfTFd7Zi" target="_blank" rel="noopener" style="color:#fff;font-weight:700">부동산·대출 소식방</a></p>
+    <p><a href="privacy.html" style="color:#fff;font-weight:700">개인정보 처리방침</a></p>
     <p style="font-size:14px">Copyright © TR대부중개 All rights reserved.</p>
   </div>
 </div></footer>
 
-<div class="mbar"><a class="btn" href="#apply">무료 상담 신청</a></div>
+<div class="mbar"><a class="btn" href="#apply">무료 상담 신청</a><a class="btn btn-kakao" href="https://open.kakao.com/me/bareunhando" target="_blank" rel="noopener">카톡 상담</a></div>
 
 <script>
 /* ===== 설정: 배포 후 여기만 바꾸세요 ===== */
