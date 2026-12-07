@@ -316,6 +316,69 @@ footer .warn{font-size:18px;font-weight:700;color:var(--warm)}
     <details><summary>아파트가 아니어도 되나요?</summary><p>빌라, 단독주택, 오피스텔, 상가, 건물, 토지도 상담받을 수 있어요. 다만 기존 대출 금액이나 압류 같은 권리관계에 따라 진행이 어려울 수 있어요. 담보 현황을 확인한 뒤 가능 여부를 솔직하게 말씀드려요.</p></details>
   </div>
 </section>
+
+<!-- 블로그 새 글 + 대출 규제 뉴스 -->
+<section id="news" class="white" hidden>
+  <style>
+    .feed-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+    .feed-box{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px}
+    .feed-box h3{font-size:20px;margin-bottom:6px}
+    .feed-list{list-style:none;margin:0;padding:0}
+    .feed-list li{border-top:1px solid var(--line);padding:12px 0}
+    .feed-list li:first-child{border-top:0}
+    .feed-list a{color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;line-height:1.45;display:block}
+    .feed-list a:hover{color:var(--green)}
+    .feed-meta{font-size:14px;color:var(--muted);margin-top:4px}
+  </style>
+  <div class="wrap stack" style="gap:24px">
+    <h2>요즘 대출 규제, 한눈에 보기</h2>
+    <div class="feed-grid">
+      <div class="feed-box" id="feed-blog-box">
+        <h3>바른한도 블로그 새 글</h3>
+        <p class="muted" style="font-size:15px">규제를 쉬운 말로 풀어 드려요.</p>
+        <ul class="feed-list" id="feed-blog"></ul>
+        <p style="margin-top:10px;font-size:16px"><a href="https://blog.naver.com/bareunhando" target="_blank" rel="noopener">블로그 전체 보기 ›</a></p>
+      </div>
+      <div class="feed-box" id="feed-news-box">
+        <h3>이번 주 대출 규제 뉴스</h3>
+        <p class="muted" style="font-size:15px">언론 보도를 자동으로 모았어요. 10분마다 갱신돼요.</p>
+        <ul class="feed-list" id="feed-news"></ul>
+        <p class="muted" style="margin-top:10px;font-size:14px">기사 내용은 각 언론사 보도이며, 바른한도의 의견이 아니에요.</p>
+      </div>
+    </div>
+    <p class="sub" style="font-size:17px">내 집도 해당되는지 궁금하면 <a href="#apply" style="font-weight:700">상담 신청</a>으로 남겨 주세요.</p>
+  </div>
+  <script>
+  (function(){
+    function ago(iso){
+      var t=Date.parse(iso); if(isNaN(t)) return '';
+      var m=Math.floor((Date.now()-t)/60000);
+      if(m<60) return Math.max(m,1)+'분 전';
+      if(m<1440) return Math.floor(m/60)+'시간 전';
+      var d=new Date(t); return (d.getMonth()+1)+'월 '+d.getDate()+'일';
+    }
+    function fill(id, list, src){
+      var ul=document.getElementById(id); if(!ul) return 0;
+      list.forEach(function(it){
+        var li=document.createElement('li');
+        var a=document.createElement('a');
+        a.href=it.link; a.target='_blank'; a.rel='noopener'; a.textContent=it.title;
+        var m=document.createElement('div'); m.className='feed-meta';
+        m.textContent=[src?it.source:'', ago(it.date)].filter(Boolean).join(' · ');
+        li.appendChild(a); li.appendChild(m); ul.appendChild(li);
+      });
+      return list.length;
+    }
+    fetch('/api/feed').then(function(r){return r.json()}).then(function(d){
+      var b=fill('feed-blog', d.blog||[], false);
+      var n=fill('feed-news', d.news||[], true);
+      if(!b) document.getElementById('feed-blog-box').style.display='none';
+      if(!n) document.getElementById('feed-news-box').style.display='none';
+      if(b||n) document.getElementById('news').hidden=false;
+    }).catch(function(){});
+  })();
+  </script>
+</section>
 </main>
 
 <footer><div class="wrap">
