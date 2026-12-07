@@ -2,16 +2,17 @@
 const BLOG_RSS = 'https://rss.blog.naver.com/bareunhando.xml';
 const NEWS_Q = '(주담대 OR 주택담보대출 OR LTV OR DSR OR 대출규제 OR 가계대출 OR 생활안정자금) when:7d';
 const NEWS_SOURCES = [
-  'https://news.google.com/rss/search?q=' + encodeURIComponent(NEWS_Q) + '&hl=ko&gl=KR&ceid=KR:ko',
-  'https://www.korea.kr/rss/dept_fsc.xml',
+  'https://www.fsc.go.kr/about/fsc_bbs_rss/?fid=0111',
+  'https://www.korea.kr/rss/pressrelease.xml',
   'https://www.yna.co.kr/rss/economy.xml',
   'https://www.hankyung.com/feed/realestate',
   'https://www.hankyung.com/feed/finance',
-  'https://www.mk.co.kr/rss/50300009/',
+  'https://www.hankyung.com/feed/economy',
+  'https://rss.donga.com/economy.xml',
 ];
-const SOURCE_NAME = { 'korea.kr': '정책브리핑(금융위)', 'yna.co.kr': '연합뉴스', 'hankyung.com': '한국경제', 'mk.co.kr': '매일경제' };
-const KEEP = /주담대|주택담보|LTV|DSR|대출\s?규제|가계대출|대환|생활안정|퇴거|스트레스|부동산\s?대책|토지거래허가|규제지역|전세대출|잔금/i;
-const DROP = /장학|기부|코인|비트코인|증시|코스피|코스닥|카드사|보험료|채용/;
+const SOURCE_NAME = { 'fsc.go.kr': '금융위원회', 'korea.kr': '정책브리핑', 'rss.donga.com': '동아일보', 'yna.co.kr': '연합뉴스', 'hankyung.com': '한국경제', 'mk.co.kr': '매일경제' };
+const KEEP = /주담대|주택담보|(?<![A-Za-z])(LTV|DSR)(?![A-Za-z])|대출\s?규제|가계대출|가계부채|대환|생활안정|퇴거자금|스트레스\s?DSR|부동산\s?대책|토지거래허가|규제지역|전세대출|잔금대출|대출\s?(한도|금리|중단|제한|총량)|기준금리|주택\s?(구입|매수).{0,6}대출/i;
+const DROP = /장학|기부|코인|비트코인|증시|코스피|코스닥|카드론|보험료|채용|학자금|햇살론|기업대출|소상공인|자영업자 대출|DSRV|\[게시판\]|\[인사\]|\[부고\]/;
 
 function decode(s) {
   return (s || '')
