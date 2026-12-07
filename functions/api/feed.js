@@ -1,7 +1,15 @@
 // 바른한도: 블로그 새 글 + 대출 규제 뉴스 (10분 캐시)
 const BLOG_RSS = 'https://rss.blog.naver.com/bareunhando.xml';
 const NEWS_Q = '(주담대 OR 주택담보대출 OR LTV OR DSR OR 대출규제 OR 가계대출 OR 생활안정자금) when:7d';
-const NEWS_RSS = 'https://news.google.com/rss/search?q=' + encodeURIComponent(NEWS_Q) + '&hl=ko&gl=KR&ceid=KR:ko';
+const NEWS_SOURCES = [
+  'https://news.google.com/rss/search?q=' + encodeURIComponent(NEWS_Q) + '&hl=ko&gl=KR&ceid=KR:ko',
+  'https://www.korea.kr/rss/dept_fsc.xml',
+  'https://www.yna.co.kr/rss/economy.xml',
+  'https://www.hankyung.com/feed/realestate',
+  'https://www.hankyung.com/feed/finance',
+  'https://www.mk.co.kr/rss/50300009/',
+];
+const SOURCE_NAME = { 'korea.kr': '정책브리핑(금융위)', 'yna.co.kr': '연합뉴스', 'hankyung.com': '한국경제', 'mk.co.kr': '매일경제' };
 const KEEP = /주담대|주택담보|LTV|DSR|대출\s?규제|가계대출|대환|생활안정|퇴거|스트레스|부동산\s?대책|토지거래허가|규제지역|전세대출|잔금/i;
 const DROP = /장학|기부|코인|비트코인|증시|코스피|코스닥|카드사|보험료|채용/;
 
@@ -28,15 +36,17 @@ function items(xml) {
 async function get(url) {
   const r = await fetch(url, {
     headers: { 'User-Agent': 'Mozilla/5.0 (bareunhando feed)' },
-    cf: { cacheTtl: 600, cacheEverything: true },
+    cf: { cacheTtl: 600 },
   });
   if (!r.ok) throw new Error('fetch ' + r.status);
   return r.text();
 }
 function iso(d) { const t = Date.parse(d); return isNaN(t) ? '' : new Date(t).toISOString(); }
 
-async function build() {
-  const [blogXml, newsXml] = await Promise.allSettled([get(BLOG_RSS), get(NEWS_RSS)]);
+async function build(debug) {
+  const all = await Promise.allSettled([get(BLOG_RSS), ...NEWS_SOURCES.map(get)]);
+  const blogXml = all[0];
+  const newsXmls = all.slice(1);
 
   let blog = [];
   if (blogXml.status === 'fulfilled') {
@@ -48,38 +58,51 @@ async function build() {
   }
 
   let news = [];
-  if (newsXml.status === 'fulfilled') {
-    const seen = new Set();
-    for (const i of items(newsXml.value)) {
+  const report = [];
+  const seen = new Set();
+  newsXmls.forEach((res, n) => {
+    const url = NEWS_SOURCES[n];
+    if (res.status !== 'fulfilled') { report.push({ url, error: String(res.reason) }); return; }
+    const list = items(res.value);
+    let kept = 0;
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    for (const i of list) {
+      if (!i.source) i.source = SOURCE_NAME[host] || host;
       let title = i.title;
       if (i.source && title.endsWith(' - ' + i.source)) title = title.slice(0, -(i.source.length + 3));
       if (!KEEP.test(title) || DROP.test(title)) continue;
       const key = title.replace(/\s|[^\p{L}\p{N}]/gu, '').slice(0, 18);
       if (seen.has(key)) continue;
       seen.add(key);
+      if (Date.now() - Date.parse(i.date) > 8 * 86400000) continue;
       news.push({ title, link: i.link, source: i.source, date: iso(i.date) });
+      kept++;
     }
-    news.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-    news = news.slice(0, 6);
-  }
-  return { updated: new Date().toISOString(), blog, news };
+    report.push({ url, items: list.length, kept });
+  });
+  news.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  news = news.slice(0, 6);
+  const out = { updated: new Date().toISOString(), blog, news };
+  if (debug) out.report = report;
+  return out;
 }
 
 export async function onRequestGet(context) {
   const cache = typeof caches !== 'undefined' ? caches.default : null;
-  const key = new Request(new URL('/api/feed?v=1', context.request.url).toString());
-  if (cache) {
+  const debug = new URL(context.request.url).searchParams.has('debug');
+  const key = new Request(new URL('/api/feed?v=2', context.request.url).toString());
+  if (cache && !debug) {
     try { const hit = await cache.match(key); if (hit) return hit; } catch (e) {}
   }
   let data;
-  try { data = await build(); } catch (e) { data = { updated: new Date().toISOString(), blog: [], news: [] }; }
+  try { data = await build(debug); } catch (e) { data = { updated: new Date().toISOString(), blog: [], news: [] }; }
   const res = new Response(JSON.stringify(data), {
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'public, max-age=300, s-maxage=600',
+      'Cache-Control': debug ? 'no-store' : 'public, max-age=300',
     },
   });
-  if (cache && (data.blog.length || data.news.length)) {
+  if (cache && !debug && data.news.length) {
     try { context.waitUntil(cache.put(key, res.clone())); } catch (e) {}
   }
   return res;
