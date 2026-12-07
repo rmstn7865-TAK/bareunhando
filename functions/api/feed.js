@@ -2,8 +2,6 @@
 const BLOG_RSS = 'https://rss.blog.naver.com/bareunhando.xml';
 const NEWS_Q = '(주담대 OR 주택담보대출 OR LTV OR DSR OR 대출규제 OR 가계대출 OR 생활안정자금) when:7d';
 const NEWS_SOURCES = [
-  'https://www.fsc.go.kr/about/fsc_bbs_rss/?fid=0111',
-  'https://www.korea.kr/rss/pressrelease.xml',
   'https://www.yna.co.kr/rss/economy.xml',
   'https://www.hankyung.com/feed/realestate',
   'https://www.hankyung.com/feed/finance',
@@ -12,6 +10,8 @@ const NEWS_SOURCES = [
 ];
 const SOURCE_NAME = { 'fsc.go.kr': '금융위원회', 'korea.kr': '정책브리핑', 'rss.donga.com': '동아일보', 'yna.co.kr': '연합뉴스', 'hankyung.com': '한국경제', 'mk.co.kr': '매일경제' };
 const KEEP = /주담대|주택담보|(?<![A-Za-z])(LTV|DSR)(?![A-Za-z])|대출\s?규제|가계대출|가계부채|대환|생활안정|퇴거자금|스트레스\s?DSR|부동산\s?대책|토지거래허가|규제지역|전세대출|잔금대출|대출\s?(한도|금리|중단|제한|총량)|기준금리|주택\s?(구입|매수).{0,6}대출/i;
+const SOFT = /집값|아파트값|전세|매매|내 집|대출|금리|규제|거래|급매|경매|하락|상승|빌라|오피스텔/;
+const SOFT_DROP = /매물마당|분양가|수주|인수|조합장|골프|호텔|물류|리츠|\[인사\]/;
 const DROP = /장학|기부|코인|비트코인|증시|코스피|코스닥|카드론|보험료|채용|학자금|햇살론|기업대출|소상공인|자영업자 대출|DSRV|\[게시판\]|\[인사\]|\[부고\]/;
 
 function decode(s) {
@@ -71,18 +71,22 @@ async function build(debug) {
       if (!i.source) i.source = SOURCE_NAME[host] || host;
       let title = i.title;
       if (i.source && title.endsWith(' - ' + i.source)) title = title.slice(0, -(i.source.length + 3));
-      if (!KEEP.test(title) || DROP.test(title)) continue;
+      if (DROP.test(title)) continue;
+      let score = KEEP.test(title) ? 2 : 0;
+      if (!score && url.includes('realestate') && SOFT.test(title) && !SOFT_DROP.test(title)) score = 1;
+      if (!score) continue;
       const key = title.replace(/\s|[^\p{L}\p{N}]/gu, '').slice(0, 18);
       if (seen.has(key)) continue;
       seen.add(key);
       if (Date.now() - Date.parse(i.date) > 8 * 86400000) continue;
-      news.push({ title, link: i.link, source: i.source, date: iso(i.date) });
+      news.push({ title, link: i.link, source: i.source, date: iso(i.date), score });
       kept++;
     }
     report.push({ url, items: list.length, kept });
   });
+  news.sort((a, b) => (b.score - a.score) || (b.date || '').localeCompare(a.date || ''));
+  news = news.slice(0, 6).map(({ score, ...n }) => n);
   news.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  news = news.slice(0, 6);
   const out = { updated: new Date().toISOString(), blog, news };
   if (debug) out.report = report;
   return out;
@@ -91,7 +95,7 @@ async function build(debug) {
 export async function onRequestGet(context) {
   const cache = typeof caches !== 'undefined' ? caches.default : null;
   const debug = new URL(context.request.url).searchParams.has('debug');
-  const key = new Request(new URL('/api/feed?v=2', context.request.url).toString());
+  const key = new Request(new URL('/api/feed?v=3', context.request.url).toString());
   if (cache && !debug) {
     try { const hit = await cache.match(key); if (hit) return hit; } catch (e) {}
   }
