@@ -100,6 +100,9 @@ footer .warn{font-size:18px;font-weight:700;color:var(--warm)}
   body{padding-bottom:84px}
 }
 </style>
+<!-- Google 애널리틱스 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JZJHFYBDNW"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JZJHFYBDNW');</script>
 </head>
 <body>
 
@@ -519,7 +522,7 @@ $('form').addEventListener('submit', function(e){
   };
   for (var k in source) data[k] = source[k];
   var btn = $('submitBtn'); btn.disabled = true; btn.textContent = '접수 중…';
-  function finish(){ f.style.display = 'none'; $('done').style.display = 'flex'; $('apply').scrollIntoView({behavior:'smooth'}); }
+  function finish(){ try{ gtag('event','generate_lead'); }catch(e){} f.style.display = 'none'; $('done').style.display = 'flex'; $('apply').scrollIntoView({behavior:'smooth'}); }
   if (!ENDPOINT) { console.warn('ENDPOINT가 비어 있어 저장되지 않았어요.', data); finish(); return; }
   fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(data) })
     .then(finish)
