@@ -269,14 +269,20 @@ footer .warn{font-size:18px;font-weight:700;color:var(--warm)}
   <div class="wrap" style="display:flex;justify-content:center">
     <form id="form" class="card stack" style="width:100%;max-width:580px;gap:20px;box-shadow:none" novalidate>
       <div class="stack" style="gap:6px">
-        <span class="eyebrow">2단계 · 마지막이에요</span>
-        <h2 style="font-size:28px">상담받을 연락처를 남겨주세요</h2>
+        <span class="eyebrow">마지막 단계예요</span>
+        <h2 style="font-size:28px">한도 결과, 어디로 알려드릴까요?</h2>
         <span class="muted" style="font-size:15px">고른 자금: <b style="color:var(--ink)" id="pickedLabel">주택담보대출</b> <a href="#products" style="font-size:14px">바꾸기</a></span>
+      </div>
+      <div class="stack" style="gap:6px;background:#fff;border:1px solid #e3d9cb;border-radius:14px;padding:14px 16px;font-size:16px">
+        <span><b style="color:var(--green)">✓</b> 상담만 받아보셔도 괜찮아요</span>
+        <span><b style="color:var(--green)">✓</b> 수수료 없음 · 정식 등록 대부중개업체</span>
       </div>
       <label class="f">이름<input class="in" name="name" type="text" autocomplete="name" maxlength="20" placeholder="홍길동" required></label>
       <label class="f">휴대폰 번호<input class="in" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" required></label>
       <label class="f">주소 (동·호수까지)<input class="in" name="address" type="text" autocomplete="street-address" maxlength="120" placeholder="예) 노원구 ○○아파트 101동 1203호" required>
-        <span class="muted" style="font-size:15px;font-weight:400;line-height:1.6">정확한 금액 안내를 위해 시세와 담보 현황을 미리 확인해요.</span></label>
+        <span class="muted" style="font-size:15px;font-weight:400;line-height:1.6">주소가 있어야 등기로 정확한 한도를 볼 수 있어요.</span></label>
+      <details class="more" style="font-size:16px"><summary style="cursor:pointer;font-weight:700;color:var(--green)">더 남기실 말씀이 있으면 (선택)</summary>
+      <div class="stack" style="gap:16px;margin-top:14px">
       <div class="stack" style="gap:8px">
         <span style="font-size:16px;font-weight:700">연락 편한 시간 <span class="muted" style="font-weight:400">(선택)</span></span>
         <div style="display:flex;flex-wrap:wrap;gap:8px" id="times"></div>
@@ -284,6 +290,8 @@ footer .warn{font-size:18px;font-weight:700;color:var(--warm)}
       <label class="f"><span>궁금한 점 <span class="muted" style="font-weight:400">(선택)</span></span>
         <textarea class="in" name="memo" rows="3" maxlength="200" placeholder="예) 퇴거일이 12월 말인데 시간이 될까요?" style="resize:vertical;line-height:1.6"></textarea>
         <span class="muted" style="display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:400"><span>주민번호·계좌번호 등은 적지 마세요.</span><span id="memoCount">0 / 200</span></span></label>
+      </div>
+      </details>
       <div class="hp" aria-hidden="true"><label>홈페이지<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
 
       <div class="consent">
@@ -309,7 +317,7 @@ footer .warn{font-size:18px;font-weight:700;color:var(--warm)}
     <div class="card done stack" id="done" style="width:100%;max-width:580px;gap:14px;box-shadow:none">
       <span class="num" style="margin:0 auto;width:56px;height:56px;font-size:26px">✓</span>
       <h2 style="font-size:28px">상담 신청이 접수됐어요</h2>
-      <p class="sub" style="font-size:17px;line-height:1.8">남겨주신 주소로 시세와 담보 현황을 먼저 확인한 뒤<br>전문 상담사가 연락드릴게요.</p>
+      <p class="sub" style="font-size:17px;line-height:1.8">남겨주신 주소로 시세와 담보 현황을 먼저 확인한 뒤<br>전문 상담사가 연락드릴게요.<br><b>저녁에 신청하시면 다음 영업일 오전 9시 이후</b> 연락드려요.</p>
       <p class="muted" style="font-size:15px">모르는 번호로 전화가 올 수 있어요. 바른한도(TR대부중개) 상담 전화예요.</p>
       <a class="btn btn-sm btn-ghost" href="https://open.kakao.com/o/gfTFd7Zi" target="_blank" rel="noopener" style="align-self:center">부동산·대출 소식방 참여하기</a>
     </div>
@@ -421,7 +429,7 @@ footer .warn{font-size:18px;font-weight:700;color:var(--warm)}
   </div>
 </div></footer>
 
-<div class="mbar"><a class="btn" href="#apply">무료 상담 신청</a><a class="btn btn-kakao" href="https://open.kakao.com/me/bareunhando" target="_blank" rel="noopener">카톡 상담</a></div>
+<div class="mbar"><a class="btn" href="#apply">내 집 한도 무료확인</a><a class="btn btn-kakao" href="https://open.kakao.com/me/bareunhando" target="_blank" rel="noopener">카톡 상담</a></div>
 
 <script>
 /* ===== 설정: 배포 후 여기만 바꾸세요 ===== */
