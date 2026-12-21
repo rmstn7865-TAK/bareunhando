@@ -79,6 +79,8 @@ label.f{display:flex;flex-direction:column;gap:8px;font-size:16px;font-weight:70
 .term-calc div{display:flex;justify-content:space-between;gap:12px}
 .time{font-size:16px;padding:11px 16px;border-radius:999px;cursor:pointer;background:#fff;color:var(--ink);border:1px solid var(--line)}
 .time[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green);font-weight:700}
+.fp{font-size:17px;padding:13px 16px;border-radius:14px;cursor:pointer;background:#fff;color:var(--ink);border:2px solid var(--line);font-weight:600}
+.fp[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
 .consent{background:var(--bg);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
 .consent label{display:flex;gap:10px;align-items:center;font-size:16px}
 .consent input[type=checkbox]{width:22px;height:22px;accent-color:var(--green);flex:0 0 auto}
@@ -271,7 +273,10 @@ footer .warn{font-size:18px;font-weight:700;color:var(--warm)}
       <div class="stack" style="gap:6px">
         <span class="eyebrow">마지막 단계예요</span>
         <h2 style="font-size:28px">한도 결과, 어디로 알려드릴까요?</h2>
-        <span class="muted" style="font-size:15px">고른 자금: <b style="color:var(--ink)" id="pickedLabel">주택담보대출</b> <a href="#products" style="font-size:14px">바꾸기</a></span>
+      </div>
+      <div class="stack" style="gap:10px">
+        <span style="font-size:17px;font-weight:700">어떤 자금이 필요하세요? <span class="muted" style="font-weight:400;font-size:15px">(하나만 눌러주세요)</span></span>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" id="formPicks"></div>
       </div>
       <div class="stack" style="gap:6px;background:#fff;border:1px solid #e3d9cb;border-radius:14px;padding:14px 16px;font-size:16px">
         <span><b style="color:var(--green)">✓</b> 상담만 받아보셔도 괜찮아요</span>
@@ -447,7 +452,7 @@ var PRODUCTS = [
   ['잘 모르겠어요', '상담받으면서 같이 정리하고 싶어요']
 ];
 var TIMES = ['언제든', '오전 9~12시', '오후 12~18시', '저녁 18~21시'];
-var state = { product: 0, time: 0, usedCalc: false };
+var state = { product: -1, time: 0, usedCalc: false };
 
 function $(id){ return document.getElementById(id); }
 function el(tag, attrs, html){ var e=document.createElement(tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (html!=null) e.innerHTML=html; return e; }
@@ -456,12 +461,16 @@ function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&
 function pick(i){
   state.product = i;
   document.querySelectorAll('.prod').forEach(function(b, j){ b.setAttribute('aria-pressed', j===i ? 'true' : 'false'); });
-  $('pickedLabel').textContent = PRODUCTS[i][0];
+  document.querySelectorAll('.fp').forEach(function(b, j){ b.setAttribute('aria-pressed', j===i ? 'true' : 'false'); });
 }
 PRODUCTS.forEach(function(p, i){
-  var b = el('button', {type:'button', 'class':'prod', 'aria-pressed': i===0?'true':'false'}, '<b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span>');
+  var b = el('button', {type:'button', 'class':'prod', 'aria-pressed':'false'}, '<b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span>');
   b.addEventListener('click', function(){ pick(i); });
   $('prodGrid').appendChild(b);
+  var fb = el('button', {type:'button', 'class':'fp', 'aria-pressed':'false'}, esc(p[0]));
+  fb.addEventListener('click', function(){ pick(i); });
+  if (i === PRODUCTS.length - 1) fb.style.gridColumn = '1 / -1';
+  $('formPicks').appendChild(fb);
   if (i < 6) {
     var c = el('a', {'class':'chip', href:'#products'}, esc(p[0]));
     c.addEventListener('click', function(){ pick(i); });
@@ -538,7 +547,7 @@ $('form').addEventListener('submit', function(e){
   if (!f.agreeCollect.checked) { err.textContent = '[필수] 개인정보 수집·이용에 동의해 주세요.'; return; }
   var data = {
     name: name, phone: tel, address: addr,
-    product: PRODUCTS[state.product][0],
+    product: state.product >= 0 ? PRODUCTS[state.product][0] : '잘 모르겠어요(미선택)',
     time: TIMES[state.time],
     memo: f.memo.value.trim().slice(0, 200),
     shortfall: state.usedCalc ? fmt(Math.max(0, n('cDep') - n('cNew') - n('cCash'))) : '',
