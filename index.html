@@ -290,10 +290,10 @@ footer .warn{font-size:18px;font-weight:700;color:var(--warm)}
         <div class="two" data-g="region"><button type="button" class="seg" aria-pressed="true" data-v="1">수도권·규제지역</button><button type="button" class="seg" aria-pressed="false" data-v="0">그 외 지역</button></div></div>
       <div class="stack" style="gap:8px"><span class="q">3. 기존 담보대출</span>
         <div class="two" data-g="loan"><button type="button" class="seg" aria-pressed="true" data-v="0">없음</button><button type="button" class="seg" aria-pressed="false" data-v="1">있음</button></div>
-        <label class="f" id="lcLoanBox" hidden>남은 잔액 <span class="muted" style="font-weight:400">(억 원)</span><input class="in" type="number" inputmode="decimal" min="0" step="0.1" id="lcLoan" placeholder="예) 2" style="background:#fff"></label></div>
+        <label class="f" id="lcLoanBox" hidden><span>남은 잔액 <span class="muted" style="font-weight:400">(억 원)</span></span><input class="in" type="number" inputmode="decimal" min="0" step="0.1" id="lcLoan" placeholder="예) 2" style="background:#fff"></label></div>
       <div class="stack" style="gap:8px"><span class="q">4. 세입자</span>
         <div class="two" data-g="tenant"><button type="button" class="seg" aria-pressed="true" data-v="0">없음</button><button type="button" class="seg" aria-pressed="false" data-v="1">있음</button></div>
-        <label class="f" id="lcDepBox" hidden>보증금 <span class="muted" style="font-weight:400">(억 원)</span><input class="in" type="number" inputmode="decimal" min="0" step="0.1" id="lcDep" placeholder="예) 1.5" style="background:#fff"></label></div>
+        <label class="f" id="lcDepBox" hidden><span>보증금 <span class="muted" style="font-weight:400">(억 원)</span></span><input class="in" type="number" inputmode="decimal" min="0" step="0.1" id="lcDep" placeholder="예) 1.5" style="background:#fff"></label></div>
       <div class="result stack" style="gap:10px" aria-live="polite" id="lcResult">
         <span style="font-size:16px;color:var(--green);font-weight:700">남은 한도 (예시)</span>
         <div id="lcOut" class="stack" style="gap:6px"><span class="note">집 시세를 넣어 주세요.</span></div>
