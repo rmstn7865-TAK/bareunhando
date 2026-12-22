@@ -74,6 +74,15 @@ label.f{display:flex;flex-direction:column;gap:8px;font-size:16px;font-weight:70
 .calc .in{font-size:20px;background:var(--bg)}
 .result{background:var(--soft);border-radius:18px;padding:18px 20px}
 .result .v{font-size:32px;font-weight:800;color:#1f3f32}
+.seg{font-size:19px;padding:16px 12px;border-radius:14px;cursor:pointer;background:#fff;color:var(--ink);border:2px solid var(--line);font-weight:700;width:100%}
+.seg[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+.lc .in{font-size:22px;background:var(--bg)}
+.lc .q{font-size:18px;font-weight:700}
+.lc .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lc .r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.lc .r b{font-size:28px;color:#1f3f32}
+.lc [hidden]{display:none!important}
+.lc .note{font-size:16px;line-height:1.7;color:#4a423a}
 .box{background:#fff;border-radius:22px;padding:26px}
 .num{width:42px;height:42px;border-radius:999px;background:var(--soft);color:var(--green);font-weight:800;display:flex;align-items:center;justify-content:center}
 .term-calc div{display:flex;justify-content:space-between;gap:12px}
@@ -262,6 +271,37 @@ footer .warn{font-size:18px;font-weight:700;color:var(--warm)}
       <div class="box stack" style="gap:10px"><span class="num">1</span><h3 style="font-size:20px">필요한 자금 고르기</h3><p class="sub" style="font-size:17px">버튼만 눌러주세요.</p></div>
       <div class="box stack" style="gap:10px"><span class="num">2</span><h3 style="font-size:20px">연락처·주소 남기기</h3><p class="sub" style="font-size:17px">정확한 금액 안내를 위해 동·호수까지 남겨주세요.</p><p style="font-size:15px;color:var(--green);font-weight:700">기존 대출을 일일이 말씀하지 않으셔도 돼요.</p></div>
       <div class="box stack" style="gap:10px"><span class="num">3</span><h3 style="font-size:20px">확인 후 상담사 전화</h3><p class="sub" style="font-size:17px">시세와 담보 현황을 미리 확인하고, 가능한 방법을 차분히 설명드려요.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 남은 한도 계산기 -->
+<section id="limit" class="white">
+  <div class="wrap row" style="align-items:flex-start">
+    <div class="col stack" style="gap:14px">
+      <span class="pill" style="align-self:flex-start">남은 한도 계산기</span>
+      <h2>우리 집으로 얼마나 더 받을 수 있을지,<br>대략 계산해 보세요</h2>
+      <p class="sub" style="font-size:17px;line-height:1.8">집 시세와 기존 대출, 세입자 보증금만 넣으면 남은 한도를 대략 볼 수 있어요. 정확한 금액은 등기와 심사로 확인해 드려요.</p>
+    </div>
+    <div class="col card stack lc" style="gap:20px;flex-basis:420px;background:var(--bg);box-shadow:none" id="lc">
+      <label class="f"><span class="q">1. 집 시세 <span class="muted" style="font-weight:400;font-size:16px">(억 원)</span></span>
+        <input class="in" type="number" inputmode="decimal" min="0" step="0.1" id="lcPrice" placeholder="예) 5.5" style="background:#fff"></label>
+      <div class="stack" style="gap:8px"><span class="q">2. 지역</span>
+        <div class="two" data-g="region"><button type="button" class="seg" aria-pressed="true" data-v="1">수도권·규제지역</button><button type="button" class="seg" aria-pressed="false" data-v="0">그 외 지역</button></div></div>
+      <div class="stack" style="gap:8px"><span class="q">3. 기존 담보대출</span>
+        <div class="two" data-g="loan"><button type="button" class="seg" aria-pressed="true" data-v="0">없음</button><button type="button" class="seg" aria-pressed="false" data-v="1">있음</button></div>
+        <label class="f" id="lcLoanBox" hidden>남은 잔액 <span class="muted" style="font-weight:400">(억 원)</span><input class="in" type="number" inputmode="decimal" min="0" step="0.1" id="lcLoan" placeholder="예) 2" style="background:#fff"></label></div>
+      <div class="stack" style="gap:8px"><span class="q">4. 세입자</span>
+        <div class="two" data-g="tenant"><button type="button" class="seg" aria-pressed="true" data-v="0">없음</button><button type="button" class="seg" aria-pressed="false" data-v="1">있음</button></div>
+        <label class="f" id="lcDepBox" hidden>보증금 <span class="muted" style="font-weight:400">(억 원)</span><input class="in" type="number" inputmode="decimal" min="0" step="0.1" id="lcDep" placeholder="예) 1.5" style="background:#fff"></label></div>
+      <div class="result stack" style="gap:10px" aria-live="polite" id="lcResult">
+        <span style="font-size:16px;color:var(--green);font-weight:700">남은 한도 (예시)</span>
+        <div id="lcOut" class="stack" style="gap:6px"><span class="note">집 시세를 넣어 주세요.</span></div>
+        <p class="note" id="lcNeg" hidden>은행 기준으로는 추가 한도가 어려울 수 있어요. 2금융·대부 담보는 따로 확인해 드려요.</p>
+        <p class="note" id="lcCap">생활안정 목적 대출은 1억 원까지 제한될 수 있어요.</p>
+      </div>
+      <a class="btn btn-lg" href="#apply" id="lcCta" style="font-size:20px;padding:20px 24px">정확한 한도 무료로 확인하기</a>
+      <p class="muted" style="font-size:16px;line-height:1.7">계산은 이해를 돕기 위한 예시예요. 방공제·DSR·금융사 심사에 따라 실제 한도는 달라요.</p>
     </div>
   </div>
 </section>
@@ -499,6 +539,55 @@ function calc(){ $('cOut').textContent = fmt(Math.max(0, n('cDep') - n('cNew') -
 ['cDep','cNew','cCash'].forEach(function(id){ $(id).addEventListener('input', function(){ state.usedCalc = true; calc(); }); });
 calc();
 $('calcCta').addEventListener('click', function(){ pick(1); });
+
+/* 남은 한도 계산기 (화면에서만 계산, 저장 안 함) */
+var lc = { region: 1, loan: 0, tenant: 0, text: '' };
+function lcNum(id){ var v = parseFloat($(id).value); return isNaN(v) || v < 0 ? 0 : v; }
+function lcFmt(eok){ // 억 단위 → 천만 원 단위로 내림
+  var c = Math.floor(eok * 10 + 1e-9); // 천만 원 개수
+  if (c <= 0) return '약 1천만 원 미만';
+  var e = Math.floor(c / 10), r = c % 10, out = [];
+  if (e > 0) out.push(e + '억');
+  if (r > 0) out.push(r + '천만');
+  return '약 ' + out.join(' ') + ' 원';
+}
+function lcCalc(){
+  var price = lcNum('lcPrice'), loan = lc.loan ? lcNum('lcLoan') : 0, dep = lc.tenant ? lcNum('lcDep') : 0;
+  var ltv = lc.region ? 0.4 : 0.7, out = $('lcOut');
+  $('lcCap').hidden = !lc.region;
+  if (!price) { out.innerHTML = '<span class="note">집 시세를 넣어 주세요.</span>'; $('lcNeg').hidden = true; lc.text = ''; return; }
+  var swap = price * ltv - loan - dep, sub = price * ltv - loan * 1.2 - dep;
+  var rows = [];
+  if (lc.loan && loan > 0) {
+    rows.push(['갈아타기 기준', swap]);
+    rows.push(['후순위 기준', sub]);
+  } else rows.push(['추가로 받을 수 있는 금액', swap]);
+  out.innerHTML = rows.map(function(x){ return '<div class="r"><span style="font-size:17px">' + x[0] + '</span><b>' + (x[1] > 0 ? lcFmt(x[1]) : '어려울 수 있어요') + '</b></div>'; }).join('');
+  $('lcNeg').hidden = !rows.some(function(x){ return x[1] <= 0; });
+  lc.text = '[한도 계산기] 시세 ' + price + '억 · ' + (lc.region ? '수도권·규제' : '그 외 지역') +
+    ' · 기존대출 ' + (lc.loan ? loan + '억' : '없음') + ' · 세입자보증금 ' + (lc.tenant ? dep + '억' : '없음') + ' → ' +
+    rows.map(function(x){ return x[0].replace('추가로 받을 수 있는 금액', '남은 한도') + ' ' + (x[1] > 0 ? lcFmt(x[1]) : '어려움'); }).join(' / ');
+}
+document.querySelectorAll('#lc [data-g]').forEach(function(g){
+  g.querySelectorAll('.seg').forEach(function(b){
+    b.addEventListener('click', function(){
+      g.querySelectorAll('.seg').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      lc[g.dataset.g] = +b.dataset.v;
+      $('lcLoanBox').hidden = !lc.loan; $('lcDepBox').hidden = !lc.tenant;
+      lcCalc();
+    });
+  });
+});
+['lcPrice','lcLoan','lcDep'].forEach(function(id){ $(id).addEventListener('input', lcCalc); });
+lcCalc();
+$('lcCta').addEventListener('click', function(){
+  if (!lc.text) return;
+  var m = document.querySelector('[name=memo]');
+  var rest = m.value.replace(/\[한도 계산기\][^\n]*\n?/g, '').trim();
+  m.value = (lc.text + (rest ? '\n' + rest : '')).slice(0, 200);
+  $('memoCount').textContent = m.value.length + ' / 200';
+  var d = document.querySelector('#apply details.more'); if (d) d.open = true;
+});
 
 /* 블로그 링크 */
 if (BLOG_URL) { $('blogLink').href = BLOG_URL; $('blogLink').target = '_blank'; $('blogLink').rel = 'noopener'; }
