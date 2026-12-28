@@ -93,6 +93,7 @@ label.f{display:flex;flex-direction:column;gap:8px;font-size:16px;font-weight:70
 .consent{background:var(--bg);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
 .consent label{display:flex;gap:10px;align-items:center;font-size:16px}
 .consent input[type=checkbox]{width:22px;height:22px;accent-color:var(--green);flex:0 0 auto}
+.lk{font-family:inherit;font-weight:700;font-size:16px;line-height:1.5;color:var(--green);background:transparent;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 0;text-align:left}
 .toggle{font-size:14px;color:var(--sub);background:transparent;border:0;text-decoration:underline;cursor:pointer;padding:4px}
 .detail{font-size:14px;line-height:1.7;color:#4a423a;background:#fff;border-radius:12px;padding:12px 14px;display:none;flex-direction:column;gap:4px}
 .detail.open{display:flex}
@@ -212,6 +213,8 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
       <div><h2 style="font-size:24px">우리 집 남은 한도, 바로 보기</h2><span class="muted" style="font-size:16px">집 시세만 넣어도 대략 나와요.</span></div>
       <div class="hc-in"><label class="f"><span>집 시세 <span class="opt">(억 원)</span></span><input class="in" type="number" inputmode="decimal" min="0" step="0.1" id="hcPrice" placeholder="예) 5.5"></label>
       <label class="f"><span>남은 대출 <span class="opt">(억 원)</span></span><input class="in" type="number" inputmode="decimal" min="0" step="0.1" id="hcLoan" placeholder="없으면 0"></label></div>
+      <button type="button" id="aptBtn" aria-expanded="false" aria-controls="aptBox" style="font-family:inherit;font-weight:700;font-size:17px;line-height:1.4;color:var(--green);background:var(--soft);border:0;border-radius:14px;padding:13px 12px;cursor:pointer;width:100%">시세 모르면? 실거래가 찾기</button>
+      <div id="aptBox" class="stack" style="gap:10px" hidden><div id="aptFind" style="border:1px solid var(--line,#d9cfc0);border-radius:12px;overflow:hidden"></div><div id="aptOut" class="stack" style="gap:8px" aria-live="polite"></div></div>
       <div class="two" role="group" aria-label="지역"><button type="button" class="seg" aria-pressed="true" data-hr="1">서울·규제지역</button><button type="button" class="seg" aria-pressed="false" data-hr="0">그 외 지역</button></div>
       <div class="result stack" style="gap:6px" aria-live="polite"><span style="font-size:15px;color:var(--green);font-weight:700">남은 한도 (은행 기준 예시)</span><div id="hcOut" class="stack" style="gap:4px"></div></div>
       <a class="btn btn-lg" href="#apply" id="hcCta">이 내용으로 무료 상담받기</a>
@@ -664,6 +667,75 @@ document.querySelectorAll('#hc [data-hr]').forEach(function(b){
 });
 $('hcCta').addEventListener('click', lcToMemo);
 hcShow();
+
+/* 아파트 실거래가 찾기: 주소는 조회에만 쓰고 저장하지 않음 */
+(function(){
+  var btn = $('aptBtn'), box = $('aptBox'), find = $('aptFind'), out = $('aptOut'), run = 0, loading = false;
+  function say(t){ out.textContent = ''; var p = document.createElement('p'); p.style.cssText = 'font-size:16px;line-height:1.6'; p.textContent = t; out.appendChild(p); return p; }
+  function ev(n, o){ try{ gtag('event', n, o || {}); }catch(e){} }
+  function eok(m){ return (Math.round(m / 100) / 100) + '억'; }
+  function again(){ var b = document.createElement('button'); b.type = 'button'; b.className = 'lk'; b.style.cssText = 'align-self:flex-start;min-height:44px;font-size:15px'; b.textContent = '다른 주소로 찾기'; b.onclick = open; out.appendChild(b); }
+  function manual(t){ say(t + ' 아시는 시세를 위에 직접 넣어 주세요.'); again(); }
+  function open(){
+    run++; box.hidden = false; btn.setAttribute('aria-expanded', 'true'); out.textContent = ''; find.hidden = false;
+    if (window.daum && daum.Postcode) return embed();
+    if (loading) return; loading = true; say('주소 찾기를 여는 중이에요.');
+    var s = document.createElement('script'); s.src = 'https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';
+    s.onload = function(){ loading = false; if (!box.hidden) { out.textContent = ''; embed(); } };
+    s.onerror = function(){ loading = false; s.remove(); find.hidden = true; manual('지금은 주소 찾기가 열리지 않아요.'); };
+    document.head.appendChild(s);
+  }
+  function embed(){
+    find.textContent = '';
+    new daum.Postcode({ width: '100%', height: 380, oncomplete: done }).embed(find, { autoClose: false });
+  }
+  function lot(d){
+    var a = d.jibunAddress || d.autoJibunAddress || '', i = d.bname ? a.indexOf(d.bname) : -1;
+    var m = i < 0 ? null : a.slice(i + d.bname.length).match(/^\s*(\d+(?:-\d+)?)(?=\s|$)/);
+    return m ? m[1] : '';
+  }
+  function done(d){
+    find.hidden = true; find.textContent = '';
+    var me = ++run, j = lot(d);
+    if (/^서울/.test(d.sido || '')) document.querySelector('#hc [data-hr="1"]').click();
+    if (d.apartment !== 'Y') { ev('price_lookup', { result: 'not_apt' }); return manual('아파트만 찾을 수 있어요. 빌라나 단독주택은'); }
+    if (!j) { ev('price_lookup', { result: 'no_lot' }); return manual('이 주소는 거래를 찾지 못했어요.'); }
+    say('최근 거래를 찾고 있어요.');
+    fetch('/api/price?lawd=' + encodeURIComponent(d.sigunguCode) + '&umd=' + encodeURIComponent(d.bname) + '&jibun=' + encodeURIComponent(j))
+      .then(function(r){ return r.json(); }).then(function(x){
+        if (me !== run) return;
+        if (!x.ok) { ev('price_lookup', { result: 'error' }); return manual('지금은 거래를 불러오지 못했어요.'); }
+        if (!x.sizes.length) { ev('price_lookup', { result: 'none' }); return manual('최근 1년 안에 신고된 거래가 없어요.'); }
+        ev('price_lookup', { result: 'ok' }); show(d.buildingName || x.name, x.sizes);
+      }).catch(function(){ if (me === run) { ev('price_lookup', { result: 'error' }); manual('지금은 거래를 불러오지 못했어요.'); } });
+  }
+  function show(name, sizes){
+    say(name + ' · 우리 집 크기를 눌러 주세요.').style.fontWeight = '700';
+    var g = document.createElement('div'); g.style.cssText = 'display:grid;gap:8px;max-height:330px;overflow:auto';
+    sizes.forEach(function(z){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'seg'; b.setAttribute('aria-pressed', 'false');
+      b.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;text-align:left;padding:12px 14px;height:auto';
+      var py = z.area === 59 ? ' (24~25평형)' : z.area === 84 ? ' (33~34평형)' : '';
+      var l = document.createElement('span'); l.textContent = '전용 ' + z.area + '㎡' + py;
+      var v = document.createElement('b'); v.textContent = '약 ' + eok(z.mid);
+      var n = document.createElement('span'); n.style.cssText = 'flex-basis:100%;font-size:14px;font-weight:400';
+      n.textContent = '최근 거래 ' + z.n + '건' + (z.n > 1 ? ' ' + eok(z.low) + '~' + eok(z.high) : '') + ' · 마지막 ' + z.last.replace('-', '.');
+      b.append(l, v, n);
+      b.onclick = function(){
+        $('hcPrice').value = Math.round(z.mid / 100) / 100; hcSync(); ev('price_pick');
+        say('✓ ' + name + ' 전용 ' + z.area + '㎡, 약 ' + eok(z.mid) + '으로 넣었어요.').style.fontWeight = '700';
+        note.textContent = '최근 실거래 기준 참고용이에요. 층과 상태, 금융사가 보는 시세(KB 등)에 따라 달라요.'; out.appendChild(note);
+        var c = document.createElement('button'); c.type = 'button'; c.className = 'lk'; c.style.cssText = 'align-self:flex-start;min-height:44px'; c.textContent = '크기 다시 고르기'; c.onclick = function(){ show(name, sizes); }; out.appendChild(c); again(); c.focus({ preventScroll: true });
+        $('hcOut').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+      };
+      g.appendChild(b);
+    });
+    out.appendChild(g);
+    var note = document.createElement('p'); note.className = 'muted'; note.style.cssText = 'font-size:15px;line-height:1.6';
+    note.textContent = '국토교통부에 신고된 최근 거래의 가운데 값이에요. 참고용으로만 봐 주세요.'; out.appendChild(note); again();
+  }
+  btn.addEventListener('click', function(){ if (box.hidden) { ev('price_open'); open(); } else { run++; box.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
+})();
 
 /* 블로그 링크 */
 if (BLOG_URL) { $('blogLink').href = BLOG_URL; $('blogLink').target = '_blank'; $('blogLink').rel = 'noopener'; }
