@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>바른한도 | 주택·상가·토지 담보대출, 퇴거자금·브릿지 상담</title>
 <meta name="description" content="주택담보대출, 퇴거자금, 브릿지자금, 대환, 상가·토지 담보, 매매잔금까지. 가능한 것과 어려운 것을 바르게 안내하는 부동산 담보대출 상담. 중개수수료 없음.">
 <meta property="og:title" content="바른한도 | 부동산 담보대출 상담">
@@ -107,16 +107,23 @@ footer{background:var(--ink);color:#d9cfc3;font-size:16px;line-height:1.8}
 footer .wrap{display:flex;flex-wrap:wrap;gap:32px;padding-top:40px;padding-bottom:40px}
 footer .warn{font-size:18px;font-weight:700;color:var(--warm)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.mbar{display:none}
+.addr-tip{background:var(--soft);color:#1f3f32;border-radius:12px;padding:12px 14px;font-size:15px;font-weight:500;line-height:1.6}
+.opt{font-weight:400;font-size:15px;color:var(--muted)}
+/* 화면 아래 고정 버튼 (모든 화면) */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:rgba(250,246,239,.96);border-top:1px solid var(--line);transition:transform .2s ease}
+.mbar.hide{transform:translateY(110%)}
+.mbar-in{display:flex;gap:8px;max-width:560px;margin:0 auto}
+.mbar a{flex:1;min-height:50px;display:flex;align-items:center;justify-content:center;border-radius:999px;font-size:17px;font-weight:700;text-decoration:none}
+.mbar .mb-kakao{background:#FEE500;color:#222}
+.mbar .mb-kakao:hover{background:#f2d900;color:#222}
+.mbar .mb-apply{background:#24543E;color:#fff}
+.mbar .mb-apply:hover{background:#1b4231;color:#fff}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .done{display:none;text-align:center}
 @media (max-width:720px){
   section{padding:56px 0}
   nav a:not(.btn){display:none}
   .card{padding:22px}
-  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(250,246,239,.96);border-top:1px solid var(--line);z-index:10}
-  .mbar{gap:8px}
-  .mbar a{flex:1;padding:16px;font-size:18px}
-  body{padding-bottom:84px}
 }
 </style>
 <!-- Google 애널리틱스 -->
@@ -269,7 +276,7 @@ footer .warn{font-size:18px;font-weight:700;color:var(--warm)}
     <h2>상담은 이렇게 진행돼요</h2>
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
       <div class="box stack" style="gap:10px"><span class="num">1</span><h3 style="font-size:20px">필요한 자금 고르기</h3><p class="sub" style="font-size:17px">버튼만 눌러주세요.</p></div>
-      <div class="box stack" style="gap:10px"><span class="num">2</span><h3 style="font-size:20px">연락처·주소 남기기</h3><p class="sub" style="font-size:17px">정확한 금액 안내를 위해 동·호수까지 남겨주세요.</p><p style="font-size:15px;color:var(--green);font-weight:700">기존 대출을 일일이 말씀하지 않으셔도 돼요.</p></div>
+      <div class="box stack" style="gap:10px"><span class="num">2</span><h3 style="font-size:20px">연락처·주소 남기기</h3><p class="sub" style="font-size:17px">이름과 번호만 남겨 주세요. 동·호수까지 적어주시면 더 빠르고 정확하게 안내해 드려요.</p><p style="font-size:15px;color:var(--green);font-weight:700">기존 대출을 일일이 말씀하지 않으셔도 돼요.</p></div>
       <div class="box stack" style="gap:10px"><span class="num">3</span><h3 style="font-size:20px">확인 후 상담사 전화</h3><p class="sub" style="font-size:17px">시세와 담보 현황을 미리 확인하고, 가능한 방법을 차분히 설명드려요.</p></div>
     </div>
   </div>
@@ -313,7 +320,8 @@ footer .warn{font-size:18px;font-weight:700;color:var(--warm)}
     <form id="form" class="card stack" style="width:100%;max-width:580px;gap:20px;box-shadow:none" novalidate>
       <div class="stack" style="gap:6px">
         <span class="eyebrow">마지막 단계예요</span>
-        <h2 style="font-size:28px">한도 결과, 어디로 알려드릴까요?</h2>
+        <h2 style="font-size:28px">우리 집 한도, 편하게 물어보세요!</h2>
+        <p class="sub" style="font-size:17px">이름과 번호만 있으면 돼요. 상담은 무료예요.</p>
       </div>
       <div class="stack" style="gap:10px">
         <span style="font-size:17px;font-weight:700">어떤 자금이 필요하세요? <span class="muted" style="font-weight:400;font-size:15px">(하나만 눌러주세요)</span></span>
@@ -325,8 +333,8 @@ footer .warn{font-size:18px;font-weight:700;color:var(--warm)}
       </div>
       <label class="f">이름<input class="in" name="name" type="text" autocomplete="name" maxlength="20" placeholder="홍길동" required></label>
       <label class="f">휴대폰 번호<input class="in" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" required></label>
-      <label class="f">주소 (동·호수까지)<input class="in" name="address" type="text" autocomplete="street-address" maxlength="120" placeholder="예) 노원구 ○○아파트 101동 1203호" required>
-        <span class="muted" style="font-size:15px;font-weight:400;line-height:1.6">주소가 있어야 등기로 정확한 한도를 볼 수 있어요.</span></label>
+      <label class="f"><span>주소 (동·호수까지) <span class="opt">선택</span></span><input class="in" name="address" type="text" autocomplete="street-address" maxlength="120" placeholder="예) 노원구 ○○아파트 101동 1203호">
+        <span class="addr-tip">동·호수까지 적어주시면 <b>더 빠르고 정확한 상담</b>이 가능해요!</span></label>
       <details class="more" style="font-size:16px"><summary style="cursor:pointer;font-weight:700;color:var(--green)">더 남기실 말씀이 있으면 (선택)</summary>
       <div class="stack" style="gap:16px;margin-top:14px">
       <div class="stack" style="gap:8px">
@@ -344,7 +352,7 @@ footer .warn{font-size:18px;font-weight:700;color:var(--warm)}
         <label style="font-size:17px;font-weight:700;padding-bottom:10px;border-bottom:1px solid #e3d9cb"><input type="checkbox" id="agreeAll">약관 전체 동의 (필수 1 + 선택 1)</label>
         <div style="display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center"><label><input type="checkbox" class="ag" name="agreeCollect" required>[필수] 개인정보 수집·이용 동의</label><button type="button" class="toggle" data-t="dA">보기</button></div>
         <div class="detail" id="dA">
-          <span><b>수집 항목</b> 이름, 휴대폰 번호, 주소(동·호수), 선택한 자금 종류 / 선택: 연락 희망 시간, 문의 내용</span>
+          <span><b>수집 항목</b> 이름, 휴대폰 번호, 선택한 자금 종류 / 선택: 주소(동·호수), 연락 희망 시간, 문의 내용</span>
           <span><b>이용 목적</b> 대출 한도 상담 및 결과 안내, 부동산 시세 및 권리관계(등기사항) 확인, 상담 기록 및 민원 처리</span>
           <span><b>보유 기간</b> 신청일로부터 2년</span>
           <span>동의를 거부할 수 있으며, 거부 시 상담 신청이 어려워요.</span>
@@ -353,7 +361,7 @@ footer .warn{font-size:18px;font-weight:700;color:var(--warm)}
         <p class="muted" style="font-size:14px">선택 항목은 동의하지 않아도 신청할 수 있어요. <a href="/privacy">개인정보 처리방침</a></p>
       </div>
       <p class="err" id="err" role="alert"></p>
-      <button type="submit" class="btn btn-lg" id="submitBtn" style="font-size:19px;padding:19px">상담 신청하기</button>
+      <button type="submit" class="btn btn-lg" id="submitBtn" style="font-size:19px;padding:19px">무료로 상담받기</button>
       <p class="muted" style="text-align:center;font-size:15px">신청 순서대로 전문 상담사가 연락드려요.</p>
       <div class="stack" style="gap:10px;padding-top:16px;border-top:1px solid #e3d9cb;text-align:center">
         <span class="muted" style="font-size:15px">입력이 번거로우면 카카오톡으로 물어보세요</span>
@@ -363,7 +371,7 @@ footer .warn{font-size:18px;font-weight:700;color:var(--warm)}
     <div class="card done stack" id="done" style="width:100%;max-width:580px;gap:14px;box-shadow:none">
       <span class="num" style="margin:0 auto;width:56px;height:56px;font-size:26px">✓</span>
       <h2 style="font-size:28px">상담 신청이 접수됐어요</h2>
-      <p class="sub" style="font-size:17px;line-height:1.8">남겨주신 주소로 시세와 담보 현황을 먼저 확인한 뒤<br>전문 상담사가 연락드릴게요.<br><b>저녁에 신청하시면 다음 영업일 오전 9시 이후</b> 연락드려요.</p>
+      <p class="sub" style="font-size:17px;line-height:1.8">신청이 접수됐어요! 순서대로 전화드릴게요. 저녁이나 주말에 신청하신 분은 다음 영업일 오전 9시 이후에 연락드려요.</p>
       <p class="muted" style="font-size:15px">모르는 번호로 전화가 올 수 있어요. 바른한도(TR대부중개) 상담 전화예요.</p>
       <a class="btn btn-sm btn-ghost" href="https://open.kakao.com/o/gfTFd7Zi" target="_blank" rel="noopener" style="align-self:center">부동산·대출 소식방 참여하기</a>
     </div>
@@ -376,7 +384,7 @@ footer .warn{font-size:18px;font-weight:700;color:var(--warm)}
     <h2 style="margin-bottom:16px">자주 묻는 질문</h2>
     <details><summary>상담받는 데 비용이 드나요?</summary><p>아니요. 고객에게는 어떤 수수료도 받지 않아요. 수수료를 요구하는 곳이 있다면 불법이에요.</p></details>
     <details><summary>신청하면 신용점수가 떨어지나요?</summary><p>상담 신청만으로는 영향이 없어요. 실제 대출을 진행하면 신용점수가 내려갈 수 있어서, 진행 전에 꼭 미리 알려드려요.</p></details>
-    <details><summary>왜 동·호수까지 적어야 하나요?</summary><p>정확한 시세와 담보 현황을 미리 확인해야 전화로 바로 금액을 말씀드릴 수 있어요. 기존 대출을 하나하나 설명하지 않으셔도 돼요.</p></details>
+    <details><summary>동·호수를 꼭 적어야 하나요?</summary><p>아니요, 비워두셔도 신청돼요. 적어주시면 시세와 등기를 미리 확인할 수 있어서 상담이 더 빠르고 정확해요.</p></details>
     <details><summary>새 세입자가 아직 없어도 되나요?</summary><p>네. 새 세입자 보증금이 들어오기 전까지 쓰는 자금도 상담할 수 있어요.</p></details>
     <details><summary>아파트가 아니어도 되나요?</summary><p>빌라, 단독주택, 오피스텔, 상가, 건물, 토지도 상담받을 수 있어요. 다만 기존 대출 금액이나 압류 같은 권리관계에 따라 진행이 어려울 수 있어요. 담보 현황을 확인한 뒤 가능 여부를 솔직하게 말씀드려요.</p></details>
   </div>
@@ -475,7 +483,7 @@ footer .warn{font-size:18px;font-weight:700;color:var(--warm)}
   </div>
 </div></footer>
 
-<div class="mbar"><a class="btn" href="#apply">내 집 한도 무료확인</a><a class="btn btn-kakao" href="https://open.kakao.com/me/bareunhando" target="_blank" rel="noopener">카톡 상담</a></div>
+<div class="mbar" id="mbar"><div class="mbar-in"><a class="mb-kakao" href="https://open.kakao.com/me/bareunhando" target="_blank" rel="noopener">카톡으로 묻기</a><a class="mb-apply" href="#apply" id="mbApply">내 집 한도 확인</a></div></div>
 
 <script>
 /* ===== 설정: 배포 후 여기만 바꾸세요 ===== */
@@ -633,10 +641,9 @@ $('form').addEventListener('submit', function(e){
   var name = f.elements['name'].value.trim(), tel = f.phone.value.replace(/\D/g, ''), addr = f.address.value.trim();
   if (name.length < 2) { err.textContent = '이름을 입력해 주세요.'; f.elements['name'].focus(); return; }
   if (!/^01[016789]\d{7,8}$/.test(tel)) { err.textContent = '휴대폰 번호를 정확히 입력해 주세요.'; f.phone.focus(); return; }
-  if (addr.length < 6) { err.textContent = '동·호수까지 주소를 입력해 주세요.'; f.address.focus(); return; }
   if (!f.agreeCollect.checked) { err.textContent = '[필수] 개인정보 수집·이용에 동의해 주세요.'; return; }
   var data = {
-    name: name, phone: tel, address: addr,
+    name: name, phone: tel, address: addr || '미기재',
     product: state.product >= 0 ? PRODUCTS[state.product][0] : '잘 모르겠어요(미선택)',
     time: TIMES[state.time],
     memo: f.memo.value.trim().slice(0, 200),
@@ -650,8 +657,24 @@ $('form').addEventListener('submit', function(e){
   if (!ENDPOINT) { console.warn('ENDPOINT가 비어 있어 저장되지 않았어요.', data); finish(); return; }
   fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(data) })
     .then(finish)
-    .catch(function(){ btn.disabled = false; btn.textContent = '상담 신청하기'; err.textContent = '접수 중 문제가 생겼어요. 잠시 후 다시 시도하거나 02-948-4418로 전화 주세요.'; });
+    .catch(function(){ btn.disabled = false; btn.textContent = '무료로 상담받기'; err.textContent = '접수 중 문제가 생겼어요. 잠시 후 다시 시도하거나 02-948-4418로 전화 주세요.'; });
 });
+
+/* 화면 아래 고정 버튼: 신청서가 보이거나 글자 입력 중이면 숨김 */
+(function(){
+  var bar = $('mbar'), formSeen = false, typing = false;
+  function upd(){ bar.classList.toggle('hide', formSeen || typing); }
+  $('mbApply').addEventListener('click', function(e){
+    e.preventDefault();
+    $('apply').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(es){ formSeen = es[0].isIntersecting; upd(); }, {threshold:0.15}).observe($('apply'));
+  }
+  function isField(t){ return t && (t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || (t.tagName === 'INPUT' && !/^(checkbox|radio|button|submit)$/.test(t.type))); }
+  document.addEventListener('focusin', function(e){ if (isField(e.target)) { typing = true; upd(); } });
+  document.addEventListener('focusout', function(e){ if (isField(e.target)) { typing = false; setTimeout(upd, 50); } });
+})();
 </script>
 </body>
 </html>
