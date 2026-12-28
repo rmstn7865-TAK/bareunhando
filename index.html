@@ -170,6 +170,34 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
   section:has(.hero-row){padding-top:8px!important}
   .hc{padding:18px;gap:12px!important}.hc h2{font-size:21px!important}
 }
+
+/* 상황 카드 */
+.sit-sec{background:#fff}
+.sit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sit{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:14px;padding:24px;border:2px solid var(--line);border-radius:22px;background:#fff;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.sit:hover,.sit[aria-pressed="true"]{border-color:var(--green);background:#f4f8f5}
+.sit:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.sit-ic{width:60px;height:60px;border-radius:18px;background:var(--green);display:grid;place-items:center;flex:none}
+.sit-ic svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sit-ic .hi{stroke:#ffd48a}
+.sit b{font-size:20px;line-height:1.4;word-break:keep-all}
+.sit .d{font-size:16px;line-height:1.6;color:var(--sub);word-break:keep-all}
+.sit .go{margin-top:auto;font-size:16px;font-weight:700;color:var(--green)}
+.sit-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.sit-nav{display:flex;align-items:center;gap:10px;flex:none}
+.sit-nav button{width:52px;height:52px;border-radius:50%;border:2px solid var(--green);background:#fff;color:var(--green);display:grid;place-items:center;cursor:pointer}
+.sit-nav button:hover{background:var(--soft)}
+.sit-nav button:disabled{border-color:var(--line);color:#b9aea2;cursor:default;background:#fff}
+.sit-nav button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.sit-nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:641px){.sit-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px;margin:-6px;scroll-padding:6px}.sit-grid::-webkit-scrollbar{display:none}.sit{flex:0 0 calc((100% - 48px)/4.350);scroll-snap-align:start}}
+@media (min-width:641px) and (max-width:900px){.sit{flex-basis:calc((100% - 32px)/2.400)}}
+.sit-hint{display:none}
+.sit-any{flex-direction:row;align-items:center;gap:14px;width:100%;padding:14px 24px;min-height:68px}
+.sit-any b{font-size:18px}.sit-any .go{margin:0 0 0 auto;flex:none}
+.sit-q{width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--green);display:grid;place-items:center;font-size:20px;font-weight:700;flex:none}
+@media (min-width:641px){.sit-any br{display:none}.sit-any{flex:none}}
+@media (max-width:640px){.sit-nav{display:none}.sit-hint{display:block;font-size:15px;color:var(--muted);text-align:center}.sit-grid{grid-template-columns:none;grid-template-rows:1fr 1fr;grid-auto-flow:column;grid-auto-columns:calc((100% - 20px)/2.200);gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 20px;scrollbar-width:none;margin:0 -20px;padding:4px 20px}.sit-grid::-webkit-scrollbar{display:none}.sit{scroll-snap-align:start;padding:16px 14px;gap:10px;border-radius:18px}.sit-ic{width:48px;height:48px;border-radius:14px}.sit-ic svg{width:28px;height:28px}.sit b{font-size:17px;letter-spacing:-.500px}.sit-any{padding:12px 16px}.sit .d{display:none}.sit .go{font-size:15px}}
 </style>
 <!-- Google 애널리틱스 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JZJHFYBDNW"></script>
@@ -225,6 +253,25 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
   </div>
 </section>
 
+<!-- 상황 카드 -->
+<section class="sit-sec" id="situations">
+  <div class="wrap stack" style="gap:24px">
+    <div class="sit-head"><div class="stack" style="gap:8px"><h2>지금 어떤 상황이세요?</h2><p class="sub" style="font-size:17px">가까운 걸 누르면 신청서에 바로 담겨요.</p></div><div class="sit-nav"><button type="button" id="sitPrev" aria-label="이전 상황 보기" disabled><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" id="sitNext" aria-label="다음 상황 보기"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
+    <div class="sit-grid" id="sitRow">
+      <button type="button" class="sit" aria-pressed="false" data-p="1" data-m=""><span class="sit-ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 15 16 5l12 10"/><path d="M7 13v13h9"/><path class="hi" d="M20 22h9m-3.500-3.500L29 22l-3.500 3.500"/><path d="M13 26v-7h5"/></svg></span><b>세입자 보증금을<br>돌려줘야 해요</b><span class="d">만기가 다가오는데 돌려줄 돈이 모자랄 때</span><span class="go">상담받기 →</span></button>
+      <button type="button" class="sit" aria-pressed="false" data-p="2" data-m=""><span class="sit-ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 7v19h22"/><path class="hi" d="m9 11 6 6 4-3 7 7m0-5v5h-5"/></svg></span><b>지금 내는 이자가<br>너무 비싸요</b><span class="d">금리 높은 대출을 갈아타고 싶을 때</span><span class="go">상담받기 →</span></button>
+      <button type="button" class="sit" aria-pressed="false" data-p="0" data-m=""><span class="sit-ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 13 16 6l12 7H4Z"/><path d="M8 13v10m5-10v10M4 26h13"/><path class="hi" d="M24 18v9m-4.500-4.500h9"/></svg></span><b>은행 한도가<br>모자라요</b><span class="d">기존 대출이 있는데 돈이 더 필요할 때</span><span class="go">상담받기 →</span></button>
+      <button type="button" class="sit" aria-pressed="false" data-p="0" data-m="세입자가 살고 있는 집이에요."><span class="sit-ic" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="12" cy="11" r="5"/><path d="M3 27c0-5 4-9 9-9 2 0 3.800.600 5.300 1.700"/><rect class="hi" x="19" y="20" width="10" height="7.500" rx="1.500"/><path class="hi" d="M21.500 20v-2a2.500 2.500 0 0 1 5 0v2"/></svg></span><b>세입자가 있어서<br>막혔어요</b><span class="d">동의를 받기 어렵거나 은행에서 거절됐을 때</span><span class="go">상담받기 →</span></button>
+      <button type="button" class="sit" aria-pressed="false" data-p="4" data-m=""><span class="sit-ic" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="20" height="20" rx="3"/><path d="M4 12h20M10 3v5m8-5v5"/><path class="hi" d="M23 19v5l3 2m2-2a5.500 5.500 0 1 1-11 0 5.500 5.500 0 0 1 11 0Z"/></svg></span><b>잔금 낼 돈이<br>모자라요</b><span class="d">집을 샀거나 낙찰받았는데 잔금일이 다가올 때</span><span class="go">상담받기 →</span></button>
+      <button type="button" class="sit" aria-pressed="false" data-p="3" data-m=""><span class="sit-ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 27V8h12v19M3 27h26"/><path d="M9 13h4m-4 5h4m-4 5h4"/><path class="hi" d="M17 15h10v12m-5-7v3"/></svg></span><b>상가나 토지로<br>알아보고 있어요</b><span class="d">집이 아닌 부동산을 담보로 할 때</span><span class="go">상담받기 →</span></button>
+      <button type="button" class="sit" aria-pressed="false" data-p="5" data-m=""><span class="sit-ic" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="10" width="24" height="16" rx="3"/><path d="M12 10V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3"/><path class="hi" d="M4 17h24m-12-2v4"/></svg></span><b>사업에 쓸 돈이<br>필요해요</b><span class="d">사업하시는 분이 부동산을 담보로 할 때</span><span class="go">상담받기 →</span></button>
+      <button type="button" class="sit" aria-pressed="false" data-p="6" data-m="은행에서 거절된 적이 있어요."><span class="sit-ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 4h12l6 6v18H7Z"/><path d="M19 4v6h6M11 15h6"/><path class="hi" d="m13 20 5 5m0-5-5 5"/></svg></span><b>은행에서<br>거절됐어요</b><span class="d">왜 안 됐는지, 다른 방법이 있는지 궁금할 때</span><span class="go">상담받기 →</span></button>
+    </div>
+    <p class="sit-hint" aria-hidden="true">← 옆으로 밀어보세요 →</p>
+    <button type="button" class="sit sit-any" aria-pressed="false" data-p="6" data-m=""><span class="sit-q" aria-hidden="true">?</span><b>잘 모르겠어요, <br>같이 찾아주세요</b><span class="go">상담받기 →</span></button>
+  </div>
+</section>
+
 <!-- 신청 폼 -->
 <section id="apply" style="background:var(--beige)">
   <div class="wrap" style="display:flex;justify-content:center">
@@ -233,6 +280,7 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
         <h2 style="font-size:28px">우리 집 한도, 편하게 물어보세요!</h2>
         <p class="sub" style="font-size:17px">이름과 번호만 있으면 돼요. 상담은 무료예요.</p>
       </div>
+      <p class="addr-tip" id="sitNote" role="status" hidden></p>
       <p class="addr-tip" id="calcNote" hidden>✓ 계산하신 내용이 신청서에 담겼어요.</p>
       <div class="stack" style="gap:10px">
         <span style="font-size:17px;font-weight:700">어떤 자금이 필요하세요? <span class="muted" style="font-weight:400;font-size:15px">(몰라도 괜찮아요)</span></span>
@@ -668,6 +716,31 @@ document.querySelectorAll('#hc [data-hr]').forEach(function(b){
 });
 $('hcCta').addEventListener('click', lcToMemo);
 hcShow();
+
+/* 상황 카드: 화살표로 넘기기 (PC) */
+(function(){
+  var r = $('sitRow'), p = $('sitPrev'), x = $('sitNext');
+  function upd(){ p.disabled = r.scrollLeft < 8; x.disabled = r.scrollLeft + r.clientWidth > r.scrollWidth - 8; }
+  function go(d){ r.scrollBy({ left: d * r.clientWidth * 0.9, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+  p.addEventListener('click', function(){ go(-1); });
+  x.addEventListener('click', function(){ go(1); });
+  r.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+})();
+
+/* 상황 카드: 신청서에 자금 종류를 담고 신청서로 이동 */
+document.querySelectorAll('.sit').forEach(function(b){
+  b.addEventListener('click', function(){
+    var all = document.querySelectorAll('.sit'), m = document.querySelector('#form [name="memo"]'), t = b.querySelector('b').innerHTML.replace(/ ?<br>/g, ' ');
+    all.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); if (x !== b && x.dataset.m && m.value === x.dataset.m) m.value = ''; });
+    pick(+b.dataset.p);
+    if (b.dataset.m && !m.value) m.value = b.dataset.m;
+    $('memoCount').textContent = m.value.length + ' / 200';
+    $('sitNote').textContent = '✓ "' + t + '" 상황을 담았어요. 이름과 번호만 남겨 주세요.';
+    $('sitNote').hidden = false;
+    try{ gtag('event', 'situation_pick', { name: t }); }catch(e){}
+    $('apply').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  });
+});
 
 /* 아파트 실거래가 찾기: 주소는 조회에만 쓰고 저장하지 않음 */
 (function(){
