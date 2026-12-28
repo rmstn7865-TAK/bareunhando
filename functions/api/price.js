@@ -22,17 +22,29 @@ export function months(from, n, now) {
   }
   return out;
 }
-export function pick(xml, umd, jibun) {
-  const key = '<jibun>' + jibun + '</jibun>', out = [];
+// 이름 비교: '상계주공7단지아파트' 와 '상계주공7(고층)' 을 같은 단지로 봄. 숫자가 다르면 다른 단지
+export function sameName(a, b) {
+  const n = x => x.replace(/\(.*?\)/g, '').replace(/아파트|단지|제(?=\d)|[\s\-·,.]/g, '');
+  const d = x => (x.match(/\d+/g) || []).join('-');
+  a = n(a); b = n(b);
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const s = a.length < b.length ? a : b, l = s === a ? b : a;
+  return d(a) === d(b) && s.length >= 4 && s.length / l.length >= 0.6 && l.includes(s);
+}
+export function pick(xml, umd, jibun, name) {
+  const out = [];
   for (const b of xml.split('<item>').slice(1)) {
-    if (b.replace(/<jibun>\s+|\s+<\/jibun>/g, m => m.trim()).indexOf(key) < 0) continue;
+    if (b.indexOf(umd) < 0) continue;
     const u = val(b, 'umdNm');
     if (u !== umd && !u.endsWith(' ' + umd)) continue;
+    const lot = val(b, 'jibun') === jibun;
+    if (!lot && !(name && sameName(name, val(b, 'aptNm')))) continue;
     if (val(b, 'cdealType') === 'O') continue;            // 해제된 거래
     if (val(b, 'dealingGbn') === '직거래') continue;      // 가족 간 거래 등 시세와 다를 수 있음
     const price = +val(b, 'dealAmount').replace(/,/g, ''), area = +val(b, 'excluUseAr');
     if (!price || !area) continue;
-    out.push({ name: val(b, 'aptNm'), area, price,
+    out.push({ lot, name: val(b, 'aptNm'), area, price,
       day: val(b, 'dealYear') + '-' + val(b, 'dealMonth').padStart(2, '0') + '-' + val(b, 'dealDay').padStart(2, '0') });
   }
   return out;
@@ -59,7 +71,7 @@ async function month(key, lawd, ym) {
 }
 export async function onRequestGet({ request, env }) {
   const q = new URL(request.url).searchParams;
-  const lawd = q.get('lawd') || '', umd = (q.get('umd') || '').trim(), jibun = (q.get('jibun') || '').trim();
+  const lawd = q.get('lawd') || '', umd = (q.get('umd') || '').trim(), name = (q.get('name') || '').trim().slice(0, 40), jibun = (q.get('jibun') || '').trim();
   if (!/^\d{5}$/.test(lawd) || !/^[가-힣0-9· ]{1,20}$/.test(umd) || !/^\d{1,5}(-\d{1,5})?$/.test(jibun)) return json({ ok: false, why: 'input' }, 400);
   const site = request.headers.get('Sec-Fetch-Site');
   if (site && site !== 'same-origin') return json({ ok: false, why: 'origin' }, 403);
@@ -69,11 +81,13 @@ export async function onRequestGet({ request, env }) {
     const got = await Promise.allSettled(months(from, 6).map(ym => month(env.MOLIT_KEY.trim(), lawd, ym)));
     asked += got.length;
     got.forEach(x => {
-      if (x.status === 'fulfilled') rows = rows.concat(pick(x.value, umd, jibun));
+      if (x.status === 'fulfilled') rows = rows.concat(pick(x.value, umd, jibun, name));
       else { failed++; console.log('price', String(x.reason && x.reason.message)); }
     });
     if (rows.length) break;
   }
+  // 지번이 맞는 거래가 있으면 그것만, 없으면(단지에 지번이 여러 개) 이름이 같은 단지의 거래
+  if (rows.some(x => x.lot)) rows = rows.filter(x => x.lot);
   if (!rows.length && failed) return json({ ok: false, why: 'api' }, 502);
-  return json({ ok: true, name: rows.length ? rows[0].name : '', sizes: summarize(rows) }, 200, failed ? 0 : 21600);
+  return json({ ok: true, name: [...new Set(rows.map(x => x.name))].slice(0, 3).join(', '), sizes: summarize(rows) }, 200, failed ? 0 : 21600);
 }

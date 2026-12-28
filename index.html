@@ -93,6 +93,7 @@ label.f{display:flex;flex-direction:column;gap:8px;font-size:16px;font-weight:70
 .consent{background:var(--bg);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
 .consent label{display:flex;gap:10px;align-items:center;font-size:16px}
 .consent input[type=checkbox]{width:22px;height:22px;accent-color:var(--green);flex:0 0 auto}
+body.finding #mbar{display:none}
 .lk{font-family:inherit;font-weight:700;font-size:16px;line-height:1.5;color:var(--green);background:transparent;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 0;text-align:left}
 .toggle{font-size:14px;color:var(--sub);background:transparent;border:0;text-decoration:underline;cursor:pointer;padding:4px}
 .detail{font-size:14px;line-height:1.7;color:#4a423a;background:#fff;border-radius:12px;padding:12px 14px;display:none;flex-direction:column;gap:4px}
@@ -677,12 +678,12 @@ hcShow();
   function again(){ var b = document.createElement('button'); b.type = 'button'; b.className = 'lk'; b.style.cssText = 'align-self:flex-start;min-height:44px;font-size:15px'; b.textContent = '다른 주소로 찾기'; b.onclick = open; out.appendChild(b); }
   function manual(t){ say(t + ' 아시는 시세를 위에 직접 넣어 주세요.'); again(); }
   function open(){
-    run++; box.hidden = false; btn.setAttribute('aria-expanded', 'true'); out.textContent = ''; find.hidden = false;
+    run++; box.hidden = false; btn.setAttribute('aria-expanded', 'true'); out.textContent = ''; find.hidden = false; document.body.classList.add('finding');
     if (window.daum && daum.Postcode) return embed();
     if (loading) return; loading = true; say('주소 찾기를 여는 중이에요.');
     var s = document.createElement('script'); s.src = 'https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';
     s.onload = function(){ loading = false; if (!box.hidden) { out.textContent = ''; embed(); } };
-    s.onerror = function(){ loading = false; s.remove(); find.hidden = true; manual('지금은 주소 찾기가 열리지 않아요.'); };
+    s.onerror = function(){ loading = false; s.remove(); find.hidden = true; document.body.classList.remove('finding'); manual('지금은 주소 찾기가 열리지 않아요.'); };
     document.head.appendChild(s);
   }
   function embed(){
@@ -695,17 +696,17 @@ hcShow();
     return m ? m[1] : '';
   }
   function done(d){
-    find.hidden = true; find.textContent = '';
+    find.hidden = true; find.textContent = ''; document.body.classList.remove('finding');
     var me = ++run, j = lot(d);
     if (/^서울/.test(d.sido || '')) document.querySelector('#hc [data-hr="1"]').click();
     if (d.apartment !== 'Y') { ev('price_lookup', { result: 'not_apt' }); return manual('아파트만 찾을 수 있어요. 빌라나 단독주택은'); }
     if (!j) { ev('price_lookup', { result: 'no_lot' }); return manual('이 주소는 거래를 찾지 못했어요.'); }
     say('최근 거래를 찾고 있어요.');
-    fetch('/api/price?lawd=' + encodeURIComponent(d.sigunguCode) + '&umd=' + encodeURIComponent(d.bname) + '&jibun=' + encodeURIComponent(j))
+    fetch('/api/price?lawd=' + encodeURIComponent(d.sigunguCode) + '&umd=' + encodeURIComponent(d.bname) + '&jibun=' + encodeURIComponent(j) + '&name=' + encodeURIComponent(d.buildingName || ''))
       .then(function(r){ return r.json(); }).then(function(x){
         if (me !== run) return;
         if (!x.ok) { ev('price_lookup', { result: 'error' }); return manual('지금은 거래를 불러오지 못했어요.'); }
-        if (!x.sizes.length) { ev('price_lookup', { result: 'none' }); return manual('최근 1년 안에 신고된 거래가 없어요.'); }
+        if (!x.sizes.length) { ev('price_lookup', { result: 'none' }); return manual('최근 1년 거래를 찾지 못했어요.'); }
         ev('price_lookup', { result: 'ok' }); show(d.buildingName || x.name, x.sizes);
       }).catch(function(){ if (me === run) { ev('price_lookup', { result: 'error' }); manual('지금은 거래를 불러오지 못했어요.'); } });
   }
@@ -734,7 +735,7 @@ hcShow();
     var note = document.createElement('p'); note.className = 'muted'; note.style.cssText = 'font-size:15px;line-height:1.6';
     note.textContent = '국토교통부에 신고된 최근 거래의 가운데 값이에요. 참고용으로만 봐 주세요.'; out.appendChild(note); again();
   }
-  btn.addEventListener('click', function(){ if (box.hidden) { ev('price_open'); open(); } else { run++; box.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
+  btn.addEventListener('click', function(){ if (box.hidden) { ev('price_open'); open(); } else { run++; box.hidden = true; document.body.classList.remove('finding'); btn.setAttribute('aria-expanded', 'false'); } });
 })();
 
 /* 블로그 링크 */
